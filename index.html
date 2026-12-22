@@ -400,6 +400,34 @@
     }
     .pill.left { left: 10px; }
     .pill.right { right: 10px; }
+    .pill.reset { left: 10px; top: 60px; font-size: 12px; background: #fdf2ff; }
+
+    #reset-dialog {
+      margin: auto;
+      width: min(86vw, 340px);
+      padding: 24px 20px;
+      border: 4px solid #f9a8d4;
+      border-radius: 26px;
+      background: #fff;
+      color: #5b21b6;
+      text-align: center;
+      font-weight: 800;
+      line-height: 1.6;
+    }
+    #reset-dialog::backdrop { background: rgba(60, 30, 110, .5); }
+    #reset-dialog h2 { font-size: 20px; }
+    #reset-dialog p { margin: 8px 0 18px; font-size: 14px; }
+    #reset-dialog button {
+      display: block;
+      width: 100%;
+      min-height: 48px;
+      margin-top: 10px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    #reset-dialog .keep { background: linear-gradient(135deg, #a78bfa, #7c3aed); color: #fff; }
+    #reset-dialog .erase { background: #fff; border: 2px solid #e11d62; color: #be1250; }
 
     .stage {
       position: absolute;
@@ -479,7 +507,7 @@
       .map-title small { font-size: .55em; }
       .map-sub { margin-top: 1.2vh; }
       .map-sub span { font-size: clamp(12px, 2.3vh, 18px); }
-      .map-runa { height: 62%; left: 0; bottom: 3%; }
+      .map-runa { width: min(17vw, 32vh); height: auto; left: 1vw; bottom: 4%; }
       .bubble { left: auto; right: 3%; bottom: 4%; width: min(38vw, 340px); font-size: clamp(13px, 2.4vh, 18px); }
       .bubble::before { display: none; }
       .castle { width: 17vw; left: 24%; top: 9%; }
@@ -556,6 +584,7 @@
       <svg class="deco friend star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10 62 36 90 40 69 59 75 87 50 73 25 87 31 59 10 40 38 36Z" fill="#7cc4fa" stroke="#7cc4fa" stroke-width="12" stroke-linejoin="round"/><circle cx="40" cy="50" r="4" fill="#23447c"/><circle cx="60" cy="50" r="4" fill="#23447c"/><path d="M45 58q5 6 10 0" fill="none" stroke="#23447c" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="58" r="5" fill="#f9a8d4"/><circle cx="68" cy="58" r="5" fill="#f9a8d4"/></svg>
 
       <button class="pill left" onclick="goStart()">ホーム</button>
+      <button class="pill reset" id="reset-btn" onclick="document.getElementById('reset-dialog').showModal()">さいしょから</button>
       <div class="pill right"><span aria-hidden="true">⭐</span><span id="star-total">0/24</span></div>
       <div class="map-head">
         <div class="map-title"><small>かけ算の</small>魔法の冒険</div>
@@ -564,6 +593,12 @@
       <div id="stages"></div>
       <img src="runa.png" alt="るな" class="map-runa">
       <div class="bubble" id="bubble" role="status"></div>
+      <dialog id="reset-dialog" aria-labelledby="reset-title">
+        <h2 id="reset-title">さいしょから はじめる？</h2>
+        <p>あつめた ほしが ぜんぶ きえて、<br>2の段だけに もどるよ。</p>
+        <button class="keep" onclick="this.closest('dialog').close()">やめる</button>
+        <button class="erase" onclick="resetStars()">けして さいしょから</button>
+      </dialog>
     </div>
 
     <!-- 問題画面 -->
@@ -700,8 +735,17 @@
         <path d="${on}" stroke="#fffbe0" stroke-width="4" stroke-dasharray="1 11"/></g>`;
     }
 
+    function resetStars() {
+      stars = {};
+      saveStars();
+      document.getElementById('reset-dialog').close();
+      showMap();
+    }
+
     function showMap() {
       show('map-screen');
+      // きろくがあるときだけ「さいしょから」を出す
+      document.getElementById('reset-btn').style.display = Object.keys(stars).length ? 'flex' : 'none';
       const total = DANS.reduce((t, d) => t + (stars[d] || 0), 0);
       document.getElementById('star-total').textContent = `${total}/${DANS.length * 3}`;
       const next = DANS.find(d => isOpen(d) && !isClear(d));
