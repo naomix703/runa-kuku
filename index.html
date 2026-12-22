@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>るなの九九マジック</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
   <style>
     * {
       margin: 0;
@@ -13,7 +16,7 @@
     }
 
     body {
-      font-family: "Hiragino Maru Gothic ProN", "M PLUS Rounded 1c", "Comic Sans MS", sans-serif;
+      font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", sans-serif;
       background: linear-gradient(160deg, #fce7f3 0%, #e0e7ff 50%, #fce7f3 100%);
       min-height: 100vh;
       display: flex;
@@ -322,24 +325,252 @@
       background: linear-gradient(135deg, #a78bfa, #7c3aed);
       box-shadow: 0 5px 0 #5b21b6;
     }
+
+    /* ===== 段をえらぶマップ ===== */
+    .app.wide { max-width: none; padding: 0; }
+
+    #map-screen {
+      display: none;
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 640px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #6db8f7 0%, #a5d4ff 32%, #d9d6ff 66%, #ffdcf0 100%);
+      --w: min(31vw, 19vh, 220px);
+    }
+    #map-screen svg { display: block; }
+    .deco, .trail { position: absolute; pointer-events: none; }
+    .trail { inset: 0; width: 100%; height: 100%; }
+    .meadow { left: 0; right: 0; bottom: 0; width: 100%; height: 15%; overflow: visible; }
+    .castle { width: 150px; left: 50%; top: 13%; transform: translateX(-50%); opacity: .6; }
+
+    .map-head {
+      position: absolute;
+      z-index: 5;
+      top: 10px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      pointer-events: none;
+    }
+    .map-title {
+      display: inline-block;
+      padding: 5px 26px 7px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, #ffd9f1, #f6b3e2);
+      border: 3px solid #f4c65a;
+      box-shadow: 0 0 0 3px #fff, 0 6px 14px rgba(91, 33, 182, .28);
+      color: #5b21b6;
+      font-weight: 800;
+      font-size: 25px;
+      line-height: 1.15;
+      -webkit-text-stroke: 5px #fff;
+      paint-order: stroke fill;
+    }
+    .map-title small { display: block; font-size: 14px; }
+    .map-sub { margin-top: 9px; }
+    .map-sub span {
+      display: inline-block;
+      padding: 3px 16px;
+      border-radius: 999px;
+      background: #c9a6f7;
+      border: 2px solid #fff;
+      color: #42167f;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .pill {
+      position: absolute;
+      z-index: 6;
+      top: 12px;
+      min-height: 40px;
+      padding: 0 11px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 999px;
+      background: #fff;
+      border: 2px solid #f9b9dd;
+      color: #5b21b6;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 3px 8px rgba(91, 33, 182, .2);
+    }
+    .pill.left { left: 10px; }
+    .pill.right { right: 10px; }
+
+    .stage {
+      position: absolute;
+      z-index: 3;
+      width: var(--w);
+      padding: 0;
+      background: none;
+      transform: translate(-50%, -50%);
+    }
+    .stage:active { transform: translate(-50%, -50%) scale(.94); }
+    .stage:focus-visible { outline: 4px solid #5b21b6; outline-offset: 2px; border-radius: 24px; }
+    .stage svg { width: 100%; height: auto; overflow: visible; animation: floaty 4.5s ease-in-out infinite; }
+    .stage:nth-of-type(even) svg { animation-delay: -2.2s; }
+    .stage text { font-weight: 800; }
+    .stage .glow { display: none; }
+    .stage.now .glow { display: block; animation: glow 1.6s ease-in-out infinite; transform-origin: 100px 68px; }
+    .stage.nope svg { animation: shake .4s ease; }
+
+    @keyframes floaty { 50% { transform: translateY(-5px); } }
+    @keyframes glow { 50% { transform: scale(1.09); opacity: .45; } }
+
+    .map-runa {
+      position: absolute;
+      z-index: 4;
+      left: 2px;
+      bottom: 8px;
+      height: 27%;
+      width: auto;
+      pointer-events: none;
+      filter: drop-shadow(0 5px 8px rgba(91, 33, 182, .3));
+    }
+    .bubble {
+      position: absolute;
+      z-index: 5;
+      left: 38%;
+      right: 14px;
+      bottom: 20px;
+      padding: 10px 14px;
+      border-radius: 20px;
+      background: #fff;
+      border: 3px solid #f9a8d4;
+      color: #5b21b6;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: center;
+      word-break: keep-all;
+      text-wrap: balance;
+    }
+    .bubble::before {
+      content: "";
+      position: absolute;
+      left: -9px;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      background: #fff;
+      border: solid #f9a8d4;
+      border-width: 0 0 3px 3px;
+      transform: translateY(-50%) rotate(45deg);
+    }
+    .friend { z-index: 2; animation: floaty 3.6s ease-in-out infinite; }
+    .friend.star { width: 44px; right: 5%; bottom: 14%; }
+    .friend.puff { width: 48px; left: 7%; top: 14.5%; }
+
+    @media (max-width: 400px) {
+      .map-title { font-size: 21px; padding: 5px 13px 7px; }
+      .map-title small { font-size: 12px; }
+      .pill { padding: 0 9px; font-size: 13px; }
+    }
+    @media (max-height: 700px) { #map-screen .friend.puff { display: none; } }
+
+    /* 横長の画面 */
+    @media (min-width: 640px) and (min-aspect-ratio: 1/1) {
+      #map-screen { min-height: 380px; --w: min(15vw, 31vh, 230px); }
+      .map-title { font-size: clamp(21px, 5.4vh, 46px); padding: .15em 1.3em .22em; }
+      .map-title small { font-size: .55em; }
+      .map-sub { margin-top: 1.2vh; }
+      .map-sub span { font-size: clamp(12px, 2.3vh, 18px); }
+      .map-runa { height: 62%; left: 0; bottom: 3%; }
+      .bubble { left: auto; right: 3%; bottom: 4%; width: min(38vw, 340px); font-size: clamp(13px, 2.4vh, 18px); }
+      .bubble::before { display: none; }
+      .castle { width: 17vw; left: 24%; top: 9%; }
+      .friend.puff { width: 6vw; left: 90%; top: auto; bottom: 21%; display: none; }
+      .friend.star { width: 5vw; right: auto; left: 25%; bottom: 5%; }
+    }
+
+    .back-btn {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: #fff;
+      border: 2px solid #f0abfc;
+      color: #7c3aed;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .unlock {
+      display: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
   </style>
 </head>
 <body>
-  <div class="app">
+  <div class="app" id="app">
     <!-- スタート画面 -->
     <div id="start-screen">
       <img src="runa.png" alt="るな" class="runa-img">
       <div>
         <div class="title">るなの九九マジック</div>
-        <div class="subtitle">2の段をマスターしよう！</div>
+        <div class="subtitle">かけ算の ぼうけんに でかけよう！</div>
       </div>
-      <button class="start-btn" onclick="startQuiz()">はじめる</button>
+      <button class="start-btn" onclick="showMap()">はじめる</button>
+    </div>
+
+    <!-- 段をえらぶマップ -->
+    <div id="map-screen">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+          <linearGradient id="g-rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a08f"/><stop offset="1" stop-color="#8a6a94"/></linearGradient>
+          <linearGradient id="g-grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5e87e"/><stop offset="1" stop-color="#6fc46a"/></linearGradient>
+          <linearGradient id="g-cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d5d3f0"/></linearGradient>
+          <linearGradient id="g-lock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef0f7"/><stop offset="1" stop-color="#a3a8bd"/></linearGradient>
+          <g id="cloud"><g fill="#fff"><circle cx="50" cy="56" r="28"/><circle cx="90" cy="40" r="36"/><circle cx="134" cy="50" r="30"/><circle cx="164" cy="62" r="20"/><rect x="28" y="54" width="152" height="30" rx="15"/></g></g>
+          <path id="star5" d="M0-12 3.6-4.6 11.6-3.6 5.8 2 7.2 10 0 6.2-7.2 10-5.8 2-11.6-3.6-3.6-4.6Z" stroke-linejoin="round"/>
+          <g id="badge"><circle cx="100" cy="42" r="37"/><circle cx="57" cy="61" r="31"/><circle cx="143" cy="61" r="31"/><circle cx="72" cy="88" r="29"/><circle cx="128" cy="88" r="29"/><circle cx="100" cy="74" r="40"/></g>
+        </defs>
+      </svg>
+      <svg class="deco" style="width:230px;left:-60px;top:24%;opacity:.75" viewBox="0 0 200 90" aria-hidden="true"><use href="#cloud"/></svg>
+      <svg class="deco" style="width:260px;right:-90px;top:38%;opacity:.7" viewBox="0 0 200 90" aria-hidden="true"><use href="#cloud"/></svg>
+      <svg class="deco" style="width:190px;left:30%;top:47%;opacity:.55" viewBox="0 0 200 90" aria-hidden="true"><use href="#cloud"/></svg>
+      <svg class="deco" style="width:300px;left:-110px;bottom:22%;opacity:.7" viewBox="0 0 200 90" aria-hidden="true"><use href="#cloud"/></svg>
+      <svg class="deco" style="width:240px;right:-50px;bottom:13%;opacity:.7" viewBox="0 0 200 90" aria-hidden="true"><use href="#cloud"/></svg>
+      <svg class="deco castle" viewBox="0 0 200 150" aria-hidden="true">
+        <g fill="#f4e6ff" stroke="#c9aef0" stroke-width="2"><rect x="40" y="70" width="120" height="64"/><rect x="30" y="52" width="26" height="82"/><rect x="144" y="52" width="26" height="82"/><rect x="82" y="40" width="36" height="94"/></g>
+        <g fill="#f3a6d3" stroke="#d57fb8" stroke-width="2" stroke-linejoin="round"><path d="M24 54 43 18 62 54Z"/><path d="M138 54 157 18 176 54Z"/><path d="M76 42 100 0 124 42Z"/></g>
+        <path d="M88 134V108a12 12 0 0 1 24 0v26Z" fill="#b48be8"/><g fill="#fbd87a"><circle cx="43" cy="78" r="5"/><circle cx="157" cy="78" r="5"/><circle cx="100" cy="66" r="6"/></g>
+        <g transform="translate(0 78) scale(1 .8)"><use href="#cloud"/></g>
+      </svg>
+      <svg class="deco meadow" viewBox="0 0 1000 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path d="M0 60Q160 10 340 48T700 40T1000 52V150H0Z" fill="#c3ecb0"/><path d="M0 84Q220 44 480 78T1000 74V150H0Z" fill="#94d99a"/><g transform="translate(236 70) scale(1.08)" fill="#fde68a"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(90 64) scale(1.43)" fill="#93c5fd"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(800 123) scale(1.12)" fill="#c4b5fd"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(360 124) scale(0.91)" fill="#f9a8d4"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(943 64) scale(1.34)" fill="#fff"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(193 87) scale(0.77)" fill="#fff"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(606 116) scale(0.90)" fill="#93c5fd"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(247 84) scale(1.37)" fill="#93c5fd"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(7 85) scale(1.38)" fill="#fff"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(508 95) scale(0.93)" fill="#93c5fd"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(451 81) scale(1.35)" fill="#fff"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(43 66) scale(1.12)" fill="#fff"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(648 118) scale(1.50)" fill="#c4b5fd"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(196 95) scale(1.21)" fill="#c4b5fd"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(441 77) scale(1.30)" fill="#fde68a"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(321 107) scale(0.78)" fill="#fff"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(62 80) scale(1.19)" fill="#93c5fd"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(237 88) scale(0.93)" fill="#c4b5fd"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(26 91) scale(1.42)" fill="#f9a8d4"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(955 121) scale(0.71)" fill="#fff"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(289 139) scale(1.39)" fill="#fde68a"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(870 116) scale(0.93)" fill="#f9a8d4"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(191 98) scale(0.90)" fill="#c4b5fd"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(599 75) scale(0.71)" fill="#93c5fd"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(45 76) scale(1.50)" fill="#fff"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(571 97) scale(1.04)" fill="#c4b5fd"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(208 67) scale(1.29)" fill="#f9a8d4"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(596 140) scale(0.73)" fill="#93c5fd"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(491 82) scale(0.80)" fill="#f9a8d4"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(529 124) scale(1.22)" fill="#fde68a"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(200 78) scale(1.03)" fill="#fde68a"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(37 96) scale(1.22)" fill="#c4b5fd"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(428 79) scale(0.73)" fill="#c4b5fd"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(254 81) scale(1.32)" fill="#c4b5fd"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(417 83) scale(0.74)" fill="#fff"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(928 107) scale(1.02)" fill="#93c5fd"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(901 114) scale(1.10)" fill="#f9a8d4"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(93 79) scale(1.42)" fill="#93c5fd"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(925 89) scale(1.34)" fill="#fde68a"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(642 127) scale(0.87)" fill="#93c5fd"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(801 126) scale(1.44)" fill="#fff"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(956 68) scale(1.47)" fill="#fff"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(668 66) scale(0.80)" fill="#93c5fd"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(969 115) scale(1.40)" fill="#f9a8d4"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(688 99) scale(1.30)" fill="#fde68a"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g><g transform="translate(927 79) scale(0.87)" fill="#f9a8d4"><circle cx="0" cy="-5" r="4"/><circle cx="5" cy="-1" r="4"/><circle cx="3" cy="5" r="4"/><circle cx="-3" cy="5" r="4"/><circle cx="-5" cy="-1" r="4"/><circle r="3" fill="#fbbf24"/></g>
+      </svg>
+      <svg class="trail" id="trail" aria-hidden="true"></svg>
+      <svg class="deco friend puff" viewBox="0 0 100 90" aria-hidden="true"><g fill="#cdb0f5"><circle cx="50" cy="50" r="33"/><circle cx="25" cy="42" r="15"/><circle cx="75" cy="42" r="15"/><circle cx="26" cy="66" r="14"/><circle cx="74" cy="66" r="14"/><circle cx="50" cy="24" r="14"/></g><g fill="none" stroke="#5b3a91" stroke-width="3" stroke-linecap="round"><path d="M33 48q5-6 10 0M57 48q5-6 10 0M45 57q5 5 10 0"/></g><circle cx="30" cy="57" r="5" fill="#f9a8d4"/><circle cx="70" cy="57" r="5" fill="#f9a8d4"/></svg>
+      <svg class="deco friend star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10 62 36 90 40 69 59 75 87 50 73 25 87 31 59 10 40 38 36Z" fill="#7cc4fa" stroke="#7cc4fa" stroke-width="12" stroke-linejoin="round"/><circle cx="40" cy="50" r="4" fill="#23447c"/><circle cx="60" cy="50" r="4" fill="#23447c"/><path d="M45 58q5 6 10 0" fill="none" stroke="#23447c" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="58" r="5" fill="#f9a8d4"/><circle cx="68" cy="58" r="5" fill="#f9a8d4"/></svg>
+
+      <button class="pill left" onclick="goStart()">ホーム</button>
+      <div class="pill right"><span aria-hidden="true">⭐</span><span id="star-total">0/24</span></div>
+      <div class="map-head">
+        <div class="map-title"><small>かけ算の</small>魔法の冒険</div>
+        <div class="map-sub"><span>段をえらんでね！</span></div>
+      </div>
+      <div id="stages"></div>
+      <img src="runa.png" alt="るな" class="map-runa">
+      <div class="bubble" id="bubble" role="status"></div>
     </div>
 
     <!-- 問題画面 -->
     <div id="quiz-screen">
       <div class="header">
-        <div>2の段</div>
+        <button class="back-btn" onclick="showMap()">← マップ</button>
+        <div id="dan-name">2の段</div>
         <div id="progress-text">1 / 9</div>
       </div>
       <div class="progress-bar">
@@ -362,16 +593,123 @@
       <div class="result-title" id="result-title">よくできました！</div>
       <div class="stars" id="stars"></div>
       <div class="result-score" id="result-score">9問中 9問せいかい</div>
-      <button class="again-btn" onclick="restart()">もういちど</button>
-      <button class="again-btn home-btn" onclick="goStart()">ホームへ</button>
+      <div class="unlock" id="unlock"></div>
+      <button class="again-btn" onclick="showMap()">マップへ</button>
+      <button class="again-btn home-btn" onclick="restart()">もういちど</button>
     </div>
   </div>
 
   <script>
-    const problems = [];
-    for (let i = 1; i <= 9; i++) {
-      problems.push({ a: 2, b: i, answer: 2 * i });
+    // ===== 段のせってい =====
+    const DANS = [2, 3, 4, 5, 6, 7, 8, 9];
+    const CLEAR_COUNT = 7;   // 9問中これだけ正解すると、つぎの段がひらく
+    const COLORS = {
+      2: ['#ff9cc4', '#ee4f92'], 3: ['#c79bf8', '#8b45dc'], 4: ['#86ccff', '#2f8fe6'], 5: ['#92e29a', '#2fa858'],
+      6: ['#ffd76a', '#ee9a12'], 7: ['#b9a2fa', '#6d4bd8'], 8: ['#7fd6ee', '#1c93bd'], 9: ['#ffa3b5', '#e5486b']
+    };
+    // 島の場所（よこ%, たて%）
+    const POS_TALL = [[50, 74], [83, 69], [83, 49], [50, 52.5], [17, 49], [17, 28], [50, 32], [83, 27]];
+    const POS_WIDE = [[28, 68], [37, 39], [47, 68], [56, 39], [65, 66], [74, 36], [83, 64], [92, 34]];
+
+    // ===== ほしのきろく（この端末にのこる） =====
+    const SAVE_KEY = 'runa-kuku-stars';
+    let stars = {};
+    try { stars = JSON.parse(localStorage.getItem(SAVE_KEY)) || {}; } catch (e) { stars = {}; }
+    function saveStars() {
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify(stars)); } catch (e) { /* 保存できなくても遊べる */ }
     }
+    const isClear = dan => (stars[dan] || 0) >= 2;
+    const isOpen = dan => dan === 2 || isClear(dan) || isClear(dan - 1);
+
+    let dan = 2;
+    let problems = [];
+    let timer = null;
+
+    function show(id) {
+      clearTimeout(timer);
+      for (const s of ['start-screen', 'map-screen', 'quiz-screen', 'result-screen']) {
+        document.getElementById(s).style.display = s !== id ? 'none' : id === 'map-screen' ? 'block' : 'flex';
+      }
+      document.getElementById('app').classList.toggle('wide', id === 'map-screen');
+      window.scrollTo(0, 0);
+    }
+
+    function say(text) { document.getElementById('bubble').textContent = text; }
+
+    function stageSvg(d) {
+      const open = isOpen(d), n = stars[d] || 0, [c1, c2] = COLORS[d];
+      const star = i => `<use href="#star5" transform="translate(${70 + i * 30} ${i === 1 ? 91 : 88}) scale(1.15)" fill="${i < n ? '#ffd84a' : 'rgba(255,255,255,.45)'}" stroke="${i < n ? '#c77d0a' : 'rgba(255,255,255,.75)'}" stroke-width="1.8"/>`;
+      const flower = (x, y, c) => `<g transform="translate(${x} ${y})" fill="${c}"><circle cy="-4" r="3.4"/><circle cx="4" r="3.4"/><circle cy="4" r="3.4"/><circle cx="-4" r="3.4"/><circle r="2.4" fill="#fbbf24"/></g>`;
+      const chain = (x1, y1, x2, y2) => `<g fill="none" stroke-linecap="round"><path d="M${x1} ${y1}L${x2} ${y2}" stroke="#8a6420" stroke-width="8" stroke-dasharray="7 9"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="#f1cd72" stroke-width="4.5" stroke-dasharray="7 9"/></g>`;
+      return `<svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs><linearGradient id="b${d}" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="116"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+        <path d="M14 122 34 150 48 152 62 176 78 172 98 198 116 174 134 178 148 152 168 150 186 122Z" fill="url(#g-rock)" stroke="#7a5c85" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M48 134 62 176M98 136V198M134 178 146 134" stroke="#7a5c85" stroke-opacity=".35" stroke-width="3" fill="none"/>
+        <path d="M8 118C8 100 50 94 100 94S192 100 192 118C194 130 178 128 172 138 164 130 154 134 146 144 138 132 124 134 114 146 104 134 90 136 80 144 72 132 58 134 48 142 42 130 30 134 24 134 14 130 6 128 8 118Z" fill="url(#g-grass)" stroke="#4f9f57" stroke-width="2"/>
+        ${flower(24, 114, '#fff')}${flower(38, 124, '#f9a8d4')}${flower(177, 115, '#f9a8d4')}${flower(162, 125, '#fff')}
+        <g class="glow" fill="#fff6b8" opacity=".95"><use href="#badge" transform="translate(-14 -10) scale(1.14)"/></g>
+        <use href="#badge" transform="translate(-6 -4) scale(1.06)" fill="#fff"/>
+        <use href="#badge" fill="url(#b${d})"/>
+        <ellipse cx="82" cy="24" rx="24" ry="9" fill="#fff" opacity=".4" transform="rotate(-14 82 24)"/>
+        <text x="100" y="${open ? 67 : 56}" text-anchor="middle" font-size="42" fill="#fff" stroke="${c2}" stroke-width="7" stroke-linejoin="round" paint-order="stroke">${d}<tspan font-size="26">の段</tspan></text>
+        ${open ? star(0) + star(1) + star(2) : ''}
+        ${open && isClear(d) ? '<circle cx="162" cy="104" r="18" fill="#f0508f" stroke="#fff" stroke-width="4"/><path d="M153 104l7 7 12-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' : ''}
+        ${open ? '' : `<g fill="url(#g-cl)" stroke="#bdb9de" stroke-width="1.5"><circle cx="26" cy="112" r="22"/><circle cx="174" cy="112" r="22"/><circle cx="54" cy="128" r="24"/><circle cx="146" cy="128" r="24"/><circle cx="100" cy="136" r="27"/></g>
+          ${chain(24, 66, 172, 122)}${chain(176, 66, 28, 122)}
+          <path d="M86 92V80a14 14 0 0 1 28 0v12" fill="none" stroke="#7d829b" stroke-width="8"/><rect x="76" y="90" width="48" height="38" rx="9" fill="url(#g-lock)" stroke="#6d728c" stroke-width="3"/><circle cx="100" cy="105" r="5.5" fill="#3d4159"/><path d="M100 105v12" stroke="#3d4159" stroke-width="5" stroke-linecap="round"/>`}
+      </svg>`;
+    }
+
+    function drawMap() {
+      const map = document.getElementById('map-screen');
+      const w = map.clientWidth, h = map.clientHeight;
+      if (!w) return;
+      const pos = w >= 640 && w >= window.innerHeight ? POS_WIDE : POS_TALL;
+      const next = DANS.find(d => isOpen(d) && !isClear(d));
+      const box = document.getElementById('stages');
+      box.innerHTML = '';
+      DANS.forEach((d, i) => {
+        const b = document.createElement('button');
+        b.className = 'stage' + (d === next ? ' now' : '');
+        b.style.left = pos[i][0] + '%';
+        b.style.top = pos[i][1] + '%';
+        b.setAttribute('aria-label', `${d}の段 ` + (isOpen(d) ? `ほし${stars[d] || 0}こ` : 'まだひらいていません'));
+        b.innerHTML = stageSvg(d);
+        b.onclick = () => {
+          if (isOpen(d)) return startQuiz(d);
+          say(`${d}の段は、${d - 1}の段を クリアすると ひらくよ！`);
+          b.classList.remove('nope');
+          b.offsetHeight;
+          b.classList.add('nope');
+        };
+        box.appendChild(b);
+      });
+
+      // ひかりの道
+      const p = pos.map(([x, y]) => [x * w / 100, y * h / 100 + 12]);
+      const seg = i => {
+        const a = p[Math.max(i - 1, 0)], b = p[i], c = p[i + 1], d = p[Math.min(i + 2, p.length - 1)];
+        return `M${b}C${b[0] + (c[0] - a[0]) / 5} ${b[1] + (c[1] - a[1]) / 5} ${c[0] - (d[0] - b[0]) / 5} ${c[1] - (d[1] - b[1]) / 5} ${c}`;
+      };
+      let on = '', off = '';
+      for (let i = 0; i < p.length - 1; i++) isOpen(DANS[i + 1]) ? on += seg(i) : off += seg(i);
+      document.getElementById('trail').innerHTML = `<g fill="none" stroke-linecap="round">
+        <path d="${off}" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-dasharray="1 15"/>
+        <path d="${on}" stroke="#ff8fd2" stroke-opacity=".45" stroke-width="20"/>
+        <path d="${on}" stroke="#ffc4e8" stroke-width="11"/>
+        <path d="${on}" stroke="#fffbe0" stroke-width="4" stroke-dasharray="1 11"/></g>`;
+    }
+
+    function showMap() {
+      show('map-screen');
+      const total = DANS.reduce((t, d) => t + (stars[d] || 0), 0);
+      document.getElementById('star-total').textContent = `${total}/${DANS.length * 3}`;
+      const next = DANS.find(d => isOpen(d) && !isClear(d));
+      say(!next ? (total === 24 ? 'ぜんぶ パーフェクト！ きみは 九九マスター！' : 'ぜんぶクリア！ つぎは ほし3つを めざそう！')
+        : next === 2 ? '2の段から スタートしよう！' : `いいちょうし！ つぎは ${next}の段だよ♪`);
+      drawMap();
+    }
+    window.addEventListener('resize', drawMap);
 
     let currentIndex = 0;
     let correctCount = 0;
@@ -385,13 +723,15 @@
       }
     }
 
-    function startQuiz() {
+    function startQuiz(d) {
+      dan = d;
+      problems = [];
+      for (let i = 1; i <= 9; i++) problems.push({ a: d, b: i, answer: d * i });
       currentIndex = 0;
       correctCount = 0;
       shuffleProblems();
-      document.getElementById('start-screen').style.display = 'none';
-      document.getElementById('result-screen').style.display = 'none';
-      document.getElementById('quiz-screen').style.display = 'flex';
+      document.getElementById('dan-name').textContent = `${d}の段`;
+      show('quiz-screen');
       showProblem();
     }
 
@@ -420,7 +760,7 @@
 
       while (choices.length < 3) {
         const wrongB = Math.floor(Math.random() * 9) + 1;
-        const wrongText = `2 × ${wrongB}`;
+        const wrongText = `${p.a} × ${wrongB}`;
         if (wrongB !== p.b && !choices.includes(wrongText)) {
           choices.push(wrongText);
         }
@@ -454,7 +794,7 @@
         correctCount++;
         msg.textContent = 'せいかい！すごい！✨';
         msg.classList.add('correct');
-        setTimeout(nextProblem, 1000);
+        timer = setTimeout(nextProblem, 1000);
       } else {
         btn.classList.add('wrong');
         allBtns.forEach(b => {
@@ -468,7 +808,7 @@
         const p = problems[currentIndex];
         const hintEl = document.getElementById('hint');
         hintEl.style.display = 'block';
-        hintEl.textContent = `ヒント: 2が${p.b}こで ${p.answer}`;
+        hintEl.textContent = `ヒント: ${p.a}が${p.b}こで ${p.answer}`;
 
         // まちがえたときは、自分のペースで次へ進む
         const nextBtn = document.getElementById('next-btn');
@@ -487,8 +827,7 @@
     }
 
     function showResult() {
-      document.getElementById('quiz-screen').style.display = 'none';
-      document.getElementById('result-screen').style.display = 'flex';
+      show('result-screen');
 
       const ratio = correctCount / 9;
       let starCount = 1;
@@ -497,10 +836,22 @@
       if (ratio === 1) {
         starCount = 3;
         title = 'パーフェクト！';
-      } else if (ratio >= 0.7) {
+      } else if (correctCount >= CLEAR_COUNT) {
         starCount = 2;
         title = 'よくできました！';
       }
+
+      // きろくをのこして、つぎの段をひらく
+      const hadNext = dan < 9 && isOpen(dan + 1);
+      const wasClear = isClear(dan);
+      stars[dan] = Math.max(stars[dan] || 0, starCount);
+      saveStars();
+      const unlock = document.getElementById('unlock');
+      unlock.style.display = 'block';
+      if (dan < 9 && !hadNext && isOpen(dan + 1)) unlock.textContent = `🔓 ${dan + 1}の段が ひらいたよ！`;
+      else if (dan === 9 && !wasClear && isClear(9)) unlock.textContent = '🎉 ぜんぶの段を クリア！';
+      else if (!isClear(dan)) unlock.textContent = `あと${CLEAR_COUNT - correctCount}問 せいかいで クリア！`;
+      else unlock.style.display = 'none';
 
       document.getElementById('result-title').textContent = title;
       document.getElementById('result-score').textContent = `9問中 ${correctCount}問せいかい`;
@@ -515,12 +866,11 @@
     }
 
     function restart() {
-      startQuiz();
+      startQuiz(dan);
     }
 
     function goStart() {
-      document.getElementById('result-screen').style.display = 'none';
-      document.getElementById('start-screen').style.display = 'flex';
+      show('start-screen');
     }
   </script>
 </body>
