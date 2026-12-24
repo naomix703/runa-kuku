@@ -635,6 +635,48 @@
     @media(max-height:740px) { .map-sub .extra-portal { width: 86px; height: 76px; } }
     @media(max-width:370px) { .map-sub { margin-top: 6px; } .map-sub .extra-portal { width: 83px; height: 74px; } }
     @media(min-width:640px) and (min-aspect-ratio:1/1) { .map-sub .extra-portal { width: min(10vw,112px); height: min(12vh,108px); } }
+    /* 宝石と金の星で飾った冒険のロゴ */
+    .map-title { position: relative; isolation: isolate; background: radial-gradient(circle at 19% 24%,#ffffffc9 0 3px,transparent 4px),radial-gradient(circle at 81% 26%,#ffffffe0 0 3px,transparent 4px),linear-gradient(165deg,#fff5ff 0%,#ffd6ef 38%,#f4a9e7 66%,#d7b1fa 100%); border: 3px solid #ffdc7d; outline: 2px solid #b97933; border-radius: 26px 22px 28px 22px; box-shadow: inset 0 0 0 2px #fff5cc,inset 0 -4px 0 #da8ec93d,0 0 0 3px #fff,0 7px 15px #603da654; }
+    .map-title::before, .map-title::after { content:''; position:absolute; top:38%; width:21px; height:25px; background:linear-gradient(135deg,#fffae0 0%,#ffe27e 43%,#d28b32 100%); clip-path:polygon(50% 0,62% 36%,100% 50%,62% 63%,50% 100%,38% 63%,0 50%,38% 36%); filter:drop-shadow(0 2px 1px #a66b35); pointer-events:none; }
+    .map-title::before { left:-15px; transform:rotate(-8deg); }.map-title::after { right:-15px; transform:rotate(8deg); }
+    .map-title-main { position:relative; display:block; color:#6a248e; -webkit-text-stroke:4px #fff; paint-order:stroke fill; text-shadow:0 3px 0 #dfa0df; white-space:nowrap; }
+    .map-title small { color:#8246a9; -webkit-text-stroke:3px #fff; text-shadow:0 1px 0 #f5d0fe; }
+    .title-jewel { position:absolute; top:-12px; left:50%; transform:translateX(-50%); width:32px; height:23px; filter:drop-shadow(0 2px 1px #945d42aa); -webkit-text-stroke:0; pointer-events:none; }
+    .title-twinkle { position:absolute; color:#fffbea; font-size:15px; -webkit-text-stroke:0; line-height:1; text-shadow:0 0 4px #cf7beb; animation: portalShimmer 2.6s ease-in-out infinite; }
+    .title-twinkle.left { top:10px; left:9px; }.title-twinkle.right { bottom:9px; right:9px; }
+    @media(max-width:400px){ .map-title::before,.map-title::after{width:14px;height:18px;}.map-title::before{left:-10px}.map-title::after{right:-10px}.title-jewel{width:25px;height:18px;top:-9px}.title-twinkle{font-size:10px}.title-twinkle.left{top:7px;left:5px}.title-twinkle.right{bottom:6px;right:5px} }
+    /* まちがえた九九のレスキューミッション */
+    .pill.rescue-entry { left:10px; top:106px; background:#fff8dd; border-color:#e7c66b; color:#69439a; font-size:12px; min-height:36px; z-index:6; }
+    .rescue-count { display:inline-grid; place-items:center; min-width:20px; padding:1px 5px; border-radius:999px; color:#fff; background:#9a57df; font-weight:800; }
+    .rescue-link { background:#fff8dd; color:#6d28a6; border:2px solid #ecc76f; border-radius:999px; box-shadow:0 3px 0 #d8a750; padding:11px 18px; min-height:44px; font-size:15px; font-weight:800; }
+    #start-screen .rescue-link { margin-top:-2px; }
+    #rescue-intro-screen,#rescue-result-screen,#rescue-quiz-screen { display:none; flex:1; flex-direction:column; gap:14px; animation:fadeInUp .4s ease; }
+    #rescue-intro-screen,#rescue-result-screen { align-items:center; justify-content:center; text-align:center; }
+    .rescue-card { width:100%; padding:18px 18px 21px; background:linear-gradient(145deg,#fff,#fff3d5); border:3px solid #f0c767; border-radius:28px; box-shadow:0 8px 24px #a78bfa33; display:flex; flex-direction:column; align-items:center; text-align:center; gap:12px; }
+    .rescue-card h2 { font-size:23px; color:#6d28a6; line-height:1.3; }
+    .rescue-card p { font-size:15px; color:#655283; line-height:1.7; }
+    .rescue-stat { display:flex; align-items:center; justify-content:space-between; width:100%; gap:10px; padding:12px; background:#fff; border:2px solid #efe4fa; border-radius:16px; font-size:13px; color:#6d28a6; font-weight:800; }
+    .rescue-stat strong { font-size:21px; color:#c026d3; }
+    .rescue-card .extra-action { width:100%; }
+    .rescue-art { width:min(100%,140px); height:116px; display:grid; place-items:center; }
+    .rescue-art svg { width:100%; height:100%; }
+    .rescue-art.released .cage { opacity:0; transform:scale(.8); transform-origin:60px 70px; transition:opacity .35s,transform .35s; }
+    .rescue-art.released .rescue-star { animation:bounceIn .5s ease; transform-origin:center; }
+    .rescue-art.released .rescue-glow { opacity:1; }
+    .rescue-glow { opacity:.25; transition:opacity .3s; }
+    #rescue-quiz-screen .problem-area { gap:12px; padding:17px 14px; }
+    #rescue-quiz-screen .rescue-art { width:100px;height:90px; margin:0 auto; }
+    #rescue-question { font-size:44px; font-weight:800; color:#5b21b6; white-space:nowrap; line-height:1.2; }
+    #rescue-choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+    #rescue-choices .choice-btn { padding:12px 4px; min-height:60px; font-size:24px; }
+    #rescue-feedback { display:none; background:#fff1d7; color:#854d0e; border-radius:14px; padding:10px; line-height:1.6;font-size:14px; }
+    #rescue-feedback.correct { background:#d1fae5; color:#047857; }
+    #rescue-feedback strong { display:block; font-size:18px; }
+    #rescue-result-screen .rescue-art { width:170px;height:145px; }
+    #rescue-result-reward { font-size:18px; font-weight:800; }
+    @media(max-width:370px){ .pill.rescue-entry { top:104px; min-height:28px; font-size:10px; padding:0 6px; gap:2px; }.rescue-count{min-width:15px;padding:0 3px;} }
+    @media(max-height:700px) { #map-screen .friend.puff { display:none; } }
+    @media(min-width:640px) and (min-aspect-ratio:1/1){ .pill.rescue-entry{top:109px;} }
     @media (prefers-reduced-motion: reduce) {
       * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
     }
@@ -651,6 +693,7 @@
       </div>
       <button class="start-btn" onclick="showMap()">はじめる</button>
       <button class="pet-link" onclick="showPet('start-screen')">🐾 まほうのペットに あう</button>
+      <button class="rescue-link" onclick="openRescue('start-screen')">🌟 九九レスキュー</button>
       <button class="extra-portal" onclick="openExtra('start-screen')" aria-label="✨ エクストラステージ">
         <svg class="portal-art" viewBox="0 0 120 122" aria-hidden="true">
           <defs>
@@ -715,8 +758,13 @@
       <button class="pill reset" id="reset-btn" onclick="document.getElementById('reset-dialog').showModal()">さいしょから</button>
       <div class="pill right"><span aria-hidden="true">⭐</span><span id="star-total">0/24</span></div>
       <button class="pill pet-entry" onclick="showPet('map-screen')">🐾 ペット <span class="pet-mini-gem">💎<span id="map-gems">0</span></span></button>
+      <button class="pill rescue-entry" onclick="openRescue('map-screen')">🌟 レスキュー <span class="rescue-count" id="map-rescue-count">0</span></button>
       <div class="map-head">
-        <div class="map-title"><small>かけ算の</small>魔法の冒険</div>
+        <div class="map-title" aria-label="かけ算の魔法の冒険">
+          <svg class="title-jewel" viewBox="0 0 40 29" aria-hidden="true"><path d="M20 25 5 12C-1 4 10-3 20 6C30-3 41 4 35 12Z" fill="#e879d0" stroke="#a86b30" stroke-width="2.2"/><path d="M20 23 7 11Q4 4 11 5L20 13 29 5Q36 4 33 11Z" fill="#fbc3ed" stroke="#ffec99" stroke-width="1.7"/><path d="M20 2 22 8 28 10 22 12 20 18 18 12 12 10 18 8Z" fill="#fff6bf" stroke="#e4ad37" stroke-width="1"/></svg>
+          <span class="title-twinkle left" aria-hidden="true">✦</span><span class="title-twinkle right" aria-hidden="true">✦</span>
+          <small>かけ算の</small><span class="map-title-main">魔法の冒険</span>
+        </div>
         <div class="map-sub"><button class="extra-portal" onclick="openExtra('map-screen')" aria-label="✨ エクストラ">
         <svg class="portal-art" viewBox="0 0 120 122" aria-hidden="true">
           <defs>
@@ -830,8 +878,46 @@
         <div id="extra-reward-text"></div><p id="extra-reward-detail"></p>
         <button class="pet-link" onclick="showPet('extra-result-screen')">🐾 ペットに あいにいく</button>
       </div>
+      <button class="rescue-link" id="extra-rescue-link" onclick="openRescue('extra-result-screen')" style="display:none">🌟 まちがえた九九をレスキュー</button>
       <button class="again-btn" onclick="startExtra()">もういちど</button>
       <button class="again-btn home-btn" onclick="showMap()">マップへ</button>
+    </div>
+
+    <!-- 苦手な九九のレスキューミッション -->
+    <div id="rescue-intro-screen">
+      <div class="rescue-card">
+        <div class="rescue-art" id="rescue-intro-art" aria-hidden="true"></div>
+        <h2>九九レスキュー</h2>
+        <p id="rescue-intro-message"></p>
+        <div class="rescue-stat"><span>たすけたい なかま</span><strong id="rescue-pending-count">0</strong></div>
+        <div class="rescue-stat"><span>たすけた なかま</span><strong id="rescue-saved-count">0</strong></div>
+        <button class="extra-action" id="rescue-start" onclick="startRescue()">レスキューに いこう！</button>
+        <button class="back-btn" onclick="leaveRescue()">← もどる</button>
+        <button class="back-btn" onclick="showMap()">九九のぼうけんへ</button>
+      </div>
+    </div>
+    <div id="rescue-quiz-screen">
+      <div class="header"><button class="back-btn" onclick="leaveRescue()">← もどる</button><strong>🌟 レスキュー</strong><div id="rescue-progress-text">1 / 5</div></div>
+      <div class="progress-bar"><div class="progress-fill" id="rescue-progress-fill"></div></div>
+      <div class="problem-area">
+        <div class="rescue-art" id="rescue-quiz-art" aria-hidden="true"></div>
+        <div class="runa-message">こたえを えらんで なかまを たすけよう！</div>
+        <div id="rescue-question">2 × 4 ＝ ？</div>
+        <div id="rescue-choices" role="group" aria-label="九九の答えの選択肢"></div>
+        <div id="rescue-feedback" role="status"></div>
+        <button class="extra-action" id="rescue-next" onclick="nextRescue()" style="display:none">つぎへ</button>
+      </div>
+    </div>
+    <div id="rescue-result-screen">
+      <div class="rescue-card">
+        <div class="rescue-art" id="rescue-result-art" aria-hidden="true"></div>
+        <h2 id="rescue-result-title">レスキュー せいこう！</h2>
+        <p id="rescue-result-score"></p>
+        <p id="rescue-result-remaining"></p>
+        <div class="pet-reward"><div id="rescue-result-reward"></div><p id="rescue-reward-detail"></p><button class="pet-link" onclick="showPet('rescue-result-screen')">🐾 ペットに あいにいく</button></div>
+        <button class="extra-action" onclick="openRescue('map-screen')">レスキューの きろく</button>
+        <button class="back-btn" onclick="showMap()">マップへ</button>
+      </div>
     </div>
 
     <!-- 問題画面 -->
@@ -867,6 +953,7 @@
         <p id="pet-reward-detail"></p>
         <button class="pet-link" onclick="showPet('result-screen')">🐾 ペットに あいにいく</button>
       </div>
+      <button class="rescue-link" id="normal-rescue-link" onclick="openRescue('result-screen')" style="display:none">🌟 まちがえた九九をレスキュー</button>
       <button class="again-btn" onclick="showMap()">マップへ</button>
       <button class="again-btn home-btn" onclick="restart()">もういちど</button>
     </div>
@@ -1007,7 +1094,7 @@
 
     function show(id) {
       clearTimeout(timer);
-      for (const s of ['start-screen', 'map-screen', 'quiz-screen', 'result-screen', 'pet-screen', 'extra-intro-screen', 'extra-quiz-screen', 'extra-result-screen']) {
+      for (const s of ['start-screen', 'map-screen', 'quiz-screen', 'result-screen', 'pet-screen', 'extra-intro-screen', 'extra-quiz-screen', 'extra-result-screen', 'rescue-intro-screen', 'rescue-quiz-screen', 'rescue-result-screen']) {
         document.getElementById(s).style.display = s !== id ? 'none' : id === 'map-screen' ? 'block' : 'flex';
       }
       document.getElementById('app').classList.toggle('wide', id === 'map-screen');
@@ -1094,6 +1181,7 @@
       const total = DANS.reduce((t, d) => t + (stars[d] || 0), 0);
       document.getElementById('star-total').textContent = `${total}/${DANS.length * 3}`;
       document.getElementById('map-gems').textContent = pet.gems;
+      document.getElementById('map-rescue-count').textContent = pendingRescueCount();
       const next = DANS.find(d => isOpen(d) && !isClear(d));
       say(!next ? (total === 24 ? 'ぜんぶ パーフェクト！ きみは 九九マスター！' : 'ぜんぶクリア！ つぎは ほし3つを めざそう！')
         : next === 2 ? '2の段から スタートしよう！' : `いいちょうし！ つぎは ${next}の段だよ♪`);
@@ -1197,6 +1285,7 @@
         msg.classList.add('wrong');
 
         const p = problems[currentIndex];
+        rememberRescue(p.a,p.b);
         const hintEl = document.getElementById('hint');
         hintEl.style.display = 'block';
         hintEl.textContent = `ヒント: ${p.a}が${p.b}こで ${p.answer}`;
@@ -1245,6 +1334,7 @@
       else unlock.style.display = 'none';
 
       awardPet(starCount);
+      document.getElementById('normal-rescue-link').style.display = pendingRescueCount() ? 'block' : 'none';
       document.getElementById('result-title').textContent = title;
       document.getElementById('result-score').textContent = `9問中 ${correctCount}問せいかい`;
 
@@ -1336,6 +1426,10 @@
       const right=q.choices.map((f,i)=>f.a*f.b===q.target?i:-1).filter(i=>i>=0);
       const perfect=extraSelected.size===right.length && right.every(i=>extraSelected.has(i));
       if(perfect) extraCorrect++;
+      else q.choices.forEach((f,i)=>{
+        const correct=right.includes(i), selected=extraSelected.has(i);
+        if(correct!==selected) rememberRescue(f.a,f.b);
+      });
       document.querySelectorAll('#extra-choices .extra-choice').forEach((b,i)=>{
         const valid=right.includes(i);
         b.disabled=true; b.classList.add(valid?'is-correct':extraSelected.has(i)?'is-wrong':'neutral');
@@ -1354,11 +1448,120 @@
       extraBest=Math.max(extraBest||0,extraCorrect);
       try { localStorage.setItem(EXTRA_KEY,String(extraBest)); } catch(e) {}
       document.getElementById('extra-best-score').textContent=`ベストきろく：${extraBest} / 9`;
+      document.getElementById('extra-rescue-link').style.display = pendingRescueCount() ? 'block' : 'none';
       if(!extraRewarded) {
         extraRewarded=true;
         const gems=extraCorrect===9?3:extraCorrect>=7?2:1;
         document.getElementById('extra-reward-text').textContent=`💎 宝石 +${gems}こ！`;
         document.getElementById('extra-reward-detail').textContent=creditPet(gems);
+      }
+    }
+
+    // まちがえた式をその端末に保存し、レスキューで答えを思い出す。
+    const RESCUE_KEY = 'runa-kuku-rescue-v1';
+    function validFactor(n){return Number.isInteger(n)&&n>=1&&n<=9;}
+    function loadRescue(){
+      const data={pending:{},rescued:0};
+      try{
+        const old=JSON.parse(localStorage.getItem(RESCUE_KEY));
+        if(old && Number.isSafeInteger(old.rescued)&&old.rescued>=0) data.rescued=old.rescued;
+        if(old && old.pending && typeof old.pending==='object') {
+          Object.values(old.pending).forEach(f=>{
+            if(f&&validFactor(f.a)&&validFactor(f.b)) data.pending[`${f.a}x${f.b}`]={a:f.a,b:f.b,misses:Math.min(99,Math.max(1,Number(f.misses)||1))};
+          });
+        }
+      }catch(e){}
+      return data;
+    }
+    let rescue=loadRescue();
+    function saveRescue(){try{localStorage.setItem(RESCUE_KEY, JSON.stringify(rescue));}catch(e){}}
+    function pendingRescueCount(){return Object.keys(rescue.pending).length;}
+    function rememberRescue(a,b){
+      if(!validFactor(a)||!validFactor(b))return;
+      const key=`${a}x${b}`, prev=rescue.pending[key];
+      rescue.pending[key]={a,b,misses:Math.min(99,(prev?.misses||0)+1)};
+      saveRescue();
+    }
+    function releaseRescue(f){
+      const key=`${f.a}x${f.b}`;
+      if(!rescue.pending[key]) return false;
+      delete rescue.pending[key]; rescue.rescued++; saveRescue();return true;
+    }
+    let rescueReturn='map-screen', rescueQuestions=[], rescueIndex=0,rescueCorrect=0,rescueAnswered=false,rescueRewarded=false;
+    function rescueArt(el,free){
+      const star='<g class="rescue-star"><path d="M60 19 71 44 99 48 78 67 83 94 60 81 37 94 42 67 21 48 49 44Z" fill="#fbd96a" stroke="#bf892b" stroke-width="3" stroke-linejoin="round"/><ellipse cx="49" cy="57" rx="4" ry="6" fill="#6d3984"/><ellipse cx="71" cy="57" rx="4" ry="6" fill="#6d3984"/><circle cx="40" cy="68" r="5" fill="#fb9fc4"/><circle cx="80" cy="68" r="5" fill="#fb9fc4"/><path d="M55 68q5 7 10 0" fill="none" stroke="#6d3984" stroke-width="2" stroke-linecap="round"/></g>';
+      const cage='<g class="cage" fill="none" stroke="#9a7bb6" stroke-width="3.5" stroke-linecap="round"><path d="M19 101V44Q19 12 60 12Q101 12 101 44V101Z"/><path d="M35 30V100M50 16V100M70 16V100M85 30V100"/><rect x="15" y="98" width="90" height="8" rx="4" fill="#d9c4f0"/><rect x="54" y="79" width="13" height="13" rx="3" fill="#eecf8b" stroke="#ad8050"/><path d="M57 79v-4a3.5 3.5 0 0 1 7 0v4" stroke="#ad8050"/></g>';
+      const spark='<g class="rescue-glow" fill="#d395ff"><path d="M13 17l2 8 8 2-8 2-2 8-2-8-8-2 8-2Z"/><path d="M107 29l2 8 8 2-8 2-2 8-2-8-8-2 8-2Z"/><path d="M14 75l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/></g>';
+      el.innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="107" rx="43" ry="8" fill="#c8afd8" opacity=".22"/>'+spark+star+cage+'</svg>';
+      el.classList.toggle('released',!!free);
+    }
+    function openRescue(from){
+      rescueReturn=from;
+      show('rescue-intro-screen');
+      const n=pendingRescueCount();
+      document.getElementById('rescue-pending-count').textContent=n+'こ';
+      document.getElementById('rescue-saved-count').textContent=rescue.rescued+'こ';
+      document.getElementById('rescue-intro-message').textContent=n?'まちがえた九九に もういちど チャレンジ！ せいかいすると とじこめられた 星のなかまを たすけられるよ。':'いま たすけたい なかまは いないよ！ ぼうけんで まちがえた九九が ここに あつまるよ。';
+      document.getElementById('rescue-start').disabled=n===0;
+      rescueArt(document.getElementById('rescue-intro-art'),n===0);
+    }
+    function leaveRescue(){
+      if(rescueReturn==='map-screen')showMap();
+      else if(rescueReturn==='start-screen')goStart();
+      else show(rescueReturn);
+    }
+    function startRescue(){
+      const pending=shuffleExtra(Object.values(rescue.pending));
+      if(!pending.length){openRescue(rescueReturn);return;}
+      rescueQuestions=pending.slice(0,5);
+      rescueIndex=0;rescueCorrect=0;rescueRewarded=false;
+      show('rescue-quiz-screen');showRescueQuestion();
+    }
+    function showRescueQuestion(){
+      const q=rescueQuestions[rescueIndex], answer=q.a*q.b;
+      rescueAnswered=false;
+      document.getElementById('rescue-progress-text').textContent=`${rescueIndex+1} / ${rescueQuestions.length}`;
+      document.getElementById('rescue-progress-fill').style.width=`${(rescueIndex+1)/rescueQuestions.length*100}%`;
+      document.getElementById('rescue-question').textContent=`${q.a} × ${q.b} ＝ ？`;
+      rescueArt(document.getElementById('rescue-quiz-art'),false);
+      const feedback=document.getElementById('rescue-feedback');feedback.style.display='none';feedback.className='';feedback.textContent='';
+      document.getElementById('rescue-next').style.display='none';
+      const distractors=Array.from(new Set([q.a*(q.b-1),q.a*(q.b+1),(q.a-1)*q.b,(q.a+1)*q.b,answer-1,answer+1,answer+2])).filter(x=>x>0&&x<=81&&x!==answer);
+      const choices=shuffleExtra([answer,...shuffleExtra(distractors).slice(0,2)]);
+      const box=document.getElementById('rescue-choices');box.innerHTML='';
+      choices.forEach(n=>{
+        const btn=document.createElement('button');btn.className='choice-btn';btn.textContent=n;btn.onclick=()=>answerRescue(n,btn);box.appendChild(btn);
+      });
+    }
+    function answerRescue(value,btn){
+      if(rescueAnswered)return;
+      rescueAnswered=true;
+      const q=rescueQuestions[rescueIndex],answer=q.a*q.b,correct=value===answer;
+      document.querySelectorAll('#rescue-choices button').forEach(b=>{b.disabled=true;if(Number(b.textContent)===answer)b.classList.add('correct'); else if(b===btn)b.classList.add('wrong');});
+      const feedback=document.getElementById('rescue-feedback');feedback.style.display='block';feedback.className=correct?'correct':'';
+      const title=document.createElement('strong');title.textContent=correct?'なかまを たすけたよ！✨':'おしい！ つぎに また ちょうせんしよう';
+      const hint=document.createElement('span');hint.textContent=`${q.a}が ${q.b}こで ${answer}。 ${q.a} × ${q.b} = ${answer}`;
+      feedback.replaceChildren(title,hint);
+      if(correct){rescueCorrect++;releaseRescue(q);document.getElementById('rescue-quiz-art').classList.add('released');}
+      else rememberRescue(q.a,q.b);
+      const next=document.getElementById('rescue-next');next.textContent=rescueIndex+1===rescueQuestions.length?'けっかを みる':'つぎへ';next.style.display='block';
+    }
+    function nextRescue(){
+      if(!rescueAnswered)return;
+      rescueIndex++;
+      if(rescueIndex>=rescueQuestions.length)showRescueResult();else showRescueQuestion();
+    }
+    function showRescueResult(){
+      show('rescue-result-screen');
+      rescueArt(document.getElementById('rescue-result-art'),rescueCorrect>0);
+      document.getElementById('rescue-result-title').textContent=rescueCorrect>0?'レスキュー せいこう！':'チャレンジ がんばったね！';
+      document.getElementById('rescue-result-score').textContent=`${rescueQuestions.length}もん中 ${rescueCorrect}この なかまを たすけたよ！`;
+      document.getElementById('rescue-result-remaining').textContent=pendingRescueCount()? `あと ${pendingRescueCount()}この なかまが まっているよ。` : 'ぜんぶの なかまを たすけたよ！';
+      if(!rescueRewarded){
+        rescueRewarded=true;
+        const reward=rescueCorrect>0?1:0;
+        document.getElementById('rescue-result-reward').textContent=reward?'💎 宝石 +1こ！':'🌟 また ちょうせんしよう！';
+        document.getElementById('rescue-reward-detail').textContent=reward?creditPet(reward):'次のレスキューで宝石をゲットしよう。';
       }
     }
 
