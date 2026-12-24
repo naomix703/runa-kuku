@@ -535,6 +535,42 @@
       font-weight: 800;
     }
 
+    /* ===== まほうのペット ===== */
+    .pill.pet-entry { right: 10px; top: 60px; font-size: 12px; background: #fff6db; border-color: #f4c65a; }
+    .pet-entry .pet-mini-gem { color: #9333ea; }
+    .pet-link { background: #fff; color: #6d28d9; border: 2px solid #d8b4fe; border-radius: 999px; padding: 12px 22px; font-weight: 800; font-size: 15px; min-height: 46px; box-shadow: 0 4px 0 #e9d5ff; }
+    #pet-screen { display: none; flex: 1; flex-direction: column; align-items: stretch; gap: 14px; animation: fadeInUp .4s ease; padding-bottom: 16px; }
+    .pet-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pet-top h2 { color: #86198f; font-size: 19px; text-align: center; }
+    .pet-room { border-radius: 28px; padding: 18px 14px 20px; background: radial-gradient(ellipse at 50% 42%, #fffef2 0%, #f8e8ff 58%, #e3d1fa 100%); border: 3px solid white; box-shadow: 0 8px 24px #a78bfa44; text-align: center; position: relative; overflow: hidden; }
+    .pet-room::before { content: '✧'; position: absolute; left: 10%; top: 28%; color: #e6b540; font-size: 36px; pointer-events: none; }
+    .pet-room::after { content: '✧'; position: absolute; right: 12%; top: 22%; color: #a78bfa; font-size: 28px; pointer-events: none; }
+    .pet-stage-label { display: inline-block; border-radius: 999px; background: #fff; color: #6d28d9; padding: 6px 16px; font-size: 14px; font-weight: 800; }
+    #pet-art { display: block; width: min(100%, 250px); height: 205px; margin: 3px auto 0; cursor: pointer; border-radius: 28px; background: transparent; }
+    #pet-art svg { width: 100%; height: 100%; animation: floaty 3s ease-in-out infinite; }
+    #pet-art.petted svg { animation: pop .4s ease; }
+    #pet-speech { font-size: 15px; color: #6d28d9; min-height: 25px; line-height: 1.5; }
+    .pet-progress-card, .pet-closet { background: #fff; border: 2px solid #ead8fa; border-radius: 22px; padding: 16px; box-shadow: 0 4px 12px #a78bfa22; }
+    .pet-progress-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 800; color: #6d28d9; }
+    #pet-gems { color: #a21caf; font-size: 20px; white-space: nowrap; }
+    .pet-progress-track { height: 14px; border-radius: 999px; background: #f3e8ff; overflow: hidden; margin: 10px 0; }
+    #pet-progress { width: 0; height: 100%; background: linear-gradient(90deg,#c084fc,#f472b6,#f5c451); border-radius: 999px; transition: width .4s; }
+    #pet-next { font-size: 13px; color: #655283; line-height: 1.6; }
+    .pet-closet h3 { font-size: 16px; color: #6d28d9; margin-bottom: 9px; }
+    .pet-outfits { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+    .pet-outfits button { border: 2px solid #e9d5ff; border-radius: 15px; padding: 10px 4px; color: #6d28d9; background: #faf5ff; font-size: 12px; font-weight: 800; min-height: 64px; }
+    .pet-outfits button span { display: block; font-size: 22px; }
+    .pet-outfits button[aria-pressed="true"] { border-color: #a855f7; background: #f3e8ff; }
+    .pet-outfits button:disabled { color: #645d73; background: #f4f1f7; border-color: #ece8f0; cursor: not-allowed; }
+    .pet-rule { font-size: 12px; line-height: 1.6; color: #655283; text-align: center; }
+    #pet-screen .start-btn { font-size: 17px; padding: 13px 18px; margin: 0 4px 8px; }
+    .pet-reward { width: 100%; padding: 11px 12px; background: linear-gradient(130deg,#fff7d7,#fce8ff); border: 2px solid #f4c65a; border-radius: 18px; color: #6d28d9; text-align: center; display: grid; justify-items: center; gap: 7px; }
+    #pet-reward-text { font-size: 18px; font-weight: 800; }
+    #pet-reward-detail { color: #655283; font-size: 13px; }
+    .pet-reward .pet-link { min-height: 40px; padding: 8px 16px; }
+    button:focus-visible { outline: 3px solid #6d28d9; outline-offset: 3px; }
+    @media (max-width: 400px) { .pill.pet-entry { padding: 0 8px; font-size: 11px; } }
+    @media (max-width: 370px) { .map-sub { margin-top: 45px; } }
     @media (prefers-reduced-motion: reduce) {
       * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
     }
@@ -550,6 +586,7 @@
         <div class="subtitle">かけ算の ぼうけんに でかけよう！</div>
       </div>
       <button class="start-btn" onclick="showMap()">はじめる</button>
+      <button class="pet-link" onclick="showPet('start-screen')">🐾 まほうのペットに あう</button>
     </div>
 
     <!-- 段をえらぶマップ -->
@@ -586,6 +623,7 @@
       <button class="pill left" onclick="goStart()">ホーム</button>
       <button class="pill reset" id="reset-btn" onclick="document.getElementById('reset-dialog').showModal()">さいしょから</button>
       <div class="pill right"><span aria-hidden="true">⭐</span><span id="star-total">0/24</span></div>
+      <button class="pill pet-entry" onclick="showPet('map-screen')">🐾 ペット <span class="pet-mini-gem">💎<span id="map-gems">0</span></span></button>
       <div class="map-head">
         <div class="map-title"><small>かけ算の</small>魔法の冒険</div>
         <div class="map-sub"><span>段をえらんでね！</span></div>
@@ -595,10 +633,35 @@
       <div class="bubble" id="bubble" role="status"></div>
       <dialog id="reset-dialog" aria-labelledby="reset-title">
         <h2 id="reset-title">さいしょから はじめる？</h2>
-        <p>あつめた ほしが ぜんぶ きえて、<br>2の段だけに もどるよ。</p>
+        <p>あつめた ほしが ぜんぶ きえて、<br>2の段だけに もどるよ。<br>ペットと 宝石は のこるよ。</p>
         <button class="keep" onclick="this.closest('dialog').close()">やめる</button>
         <button class="erase" onclick="resetStars()">けして さいしょから</button>
       </dialog>
+    </div>
+
+    <!-- まほうのペット画面 -->
+    <div id="pet-screen">
+      <div class="pet-top"><button class="back-btn" onclick="leavePet()">← もどる</button><h2>まほうのペット</h2><span aria-hidden="true">✨</span></div>
+      <div class="pet-room">
+        <div class="pet-stage-label" id="pet-stage-label">まほうのたまご</div>
+        <button id="pet-art" onclick="petPat()" aria-label="ペットを なでる"></button>
+        <p id="pet-speech" role="status">たまごを なでてみてね！</p>
+      </div>
+      <div class="pet-progress-card">
+        <div class="pet-progress-header"><span>あつめた宝石</span><span id="pet-gems">💎 0こ</span></div>
+        <div class="pet-progress-track" role="progressbar" aria-label="つぎの成長まで" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" id="pet-progress-track"><div id="pet-progress"></div></div>
+        <p id="pet-next"></p>
+      </div>
+      <div class="pet-closet">
+        <h3>きせかえ</h3>
+        <div class="pet-outfits">
+          <button data-outfit="none" onclick="chooseOutfit('none')" aria-pressed="true"><span>🌷</span>そのまま</button>
+          <button data-outfit="bow" onclick="chooseOutfit('bow')" aria-pressed="false"><span>🎀</span>リボン<br>💎9こ</button>
+          <button data-outfit="crown" onclick="chooseOutfit('crown')" aria-pressed="false"><span>👑</span>おうかん<br>💎18こ</button>
+        </div>
+      </div>
+      <p class="pet-rule">九九をさいごまで やると宝石1こ！<br>7問せいかいで2こ、9問せいかいで3こもらえるよ。</p>
+      <button class="start-btn" onclick="showMap()">九九のぼうけんへ</button>
     </div>
 
     <!-- 問題画面 -->
@@ -629,6 +692,11 @@
       <div class="stars" id="stars"></div>
       <div class="result-score" id="result-score">9問中 9問せいかい</div>
       <div class="unlock" id="unlock"></div>
+      <div class="pet-reward" aria-live="polite">
+        <div id="pet-reward-text">💎 宝石 +1こ！</div>
+        <p id="pet-reward-detail"></p>
+        <button class="pet-link" onclick="showPet('result-screen')">🐾 ペットに あいにいく</button>
+      </div>
       <button class="again-btn" onclick="showMap()">マップへ</button>
       <button class="again-btn home-btn" onclick="restart()">もういちど</button>
     </div>
@@ -656,13 +724,91 @@
     const isClear = dan => (stars[dan] || 0) >= 2;
     const isOpen = dan => dan === 2 || isClear(dan) || isClear(dan - 1);
 
+    // ペットのきろくは、九九のほしとは別に保存する。
+    // 最初のアップデートでは、いままでのほしも宝石にしてあげる。
+    const PET_KEY = 'runa-kuku-pet-v1';
+    const PET_STAGES = [
+      { min: 0, title: 'まほうのたまご', speech: 'どんな なかまが うまれるかな？' },
+      { min: 3, title: 'ちび ルル', speech: 'こんにちは！ ルルだよ♡' },
+      { min: 9, title: 'おほしさま ルル', speech: 'いっしょに もっと ぼうけんしよう！' },
+      { min: 18, title: 'まほうの ルル', speech: 'すてきな まほうのペットに なったよ！' }
+    ];
+    const OUTFITS = { none: 0, bow: 9, crown: 18 };
+    function loadPet() {
+      const seed = DANS.reduce((n, d) => n + Math.min(3, Math.max(0, Number(stars[d]) || 0)), 0);
+      try {
+        const v = JSON.parse(localStorage.getItem(PET_KEY));
+        if (v && Number.isSafeInteger(v.gems) && v.gems >= 0) {
+          return { gems: v.gems, outfit: Object.hasOwn(OUTFITS, v.outfit) && v.gems >= OUTFITS[v.outfit] ? v.outfit : 'none' };
+        }
+      } catch (e) { /* 壊れた記録でも遊べる */ }
+      return { gems: seed, outfit: 'none' };
+    }
+    let pet = loadPet();
+    function savePet() { try { localStorage.setItem(PET_KEY, JSON.stringify(pet)); } catch (e) {} }
+    savePet();
+    const stageFor = gems => PET_STAGES.reduce((idx, stage, i) => gems >= stage.min ? i : idx, 0);
+    let petReturn = 'map-screen';
+    let roundRewarded = false;
+    const petPatMessages = ['だいすき♡', 'なでてくれて ありがとう！', 'また いっしょに あそぼうね！'];
+    let petPatIndex = 0;
+    // ベクターのキャラクターを段階と衣装で描き分ける。
+    function petSvg(level, outfit) {
+      const sparkle = (x, y, c) => `<path d="M${x} ${y-12}q2 10 12 12q-10 2-12 12q-2-10-12-12q10-2 12-12z" fill="${c}"/>`;
+      const ground = '<ellipse cx="120" cy="193" rx="65" ry="10" fill="#8b5cc6" opacity=".15"/>';
+      if (!level) return `<svg viewBox="0 0 240 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${ground}<defs><linearGradient id="eggG" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f2b9f4"/></linearGradient></defs><path d="M120 34C155 34 185 110 185 150c0 33-29 47-65 47s-65-14-65-47c0-40 30-116 65-116z" fill="url(#eggG)" stroke="#be7cda" stroke-width="4"/><path d="m56 144 17-10 12 18 19-11 16 17 16-17 19 11 12-18 17 10" fill="none" stroke="#df9de9" stroke-width="4" stroke-linejoin="round"/><path d="M120 74 132 99 159 103 139 122 144 150 120 136 96 150 101 122 81 103 108 99Z" fill="#fbd879" stroke="#dba23a" stroke-width="3" stroke-linejoin="round"/><ellipse cx="94" cy="74" rx="10" ry="22" fill="#fff" opacity=".8" transform="rotate(26 94 74)"/>${sparkle(44,62,'#f5c451')}${sparkle(193,82,'#b99af3')}</svg>`;
+      const big = level >= 2, wings = level >= 3;
+      const ears = big ? '<ellipse cx="88" cy="55" rx="23" ry="47" fill="#f8d5f5" stroke="#a76dcc" stroke-width="4" transform="rotate(-16 88 55)"/><ellipse cx="152" cy="55" rx="23" ry="47" fill="#f8d5f5" stroke="#a76dcc" stroke-width="4" transform="rotate(16 152 55)"/><ellipse cx="87" cy="53" rx="10" ry="28" fill="#f3a7d7" transform="rotate(-16 87 53)"/><ellipse cx="153" cy="53" rx="10" ry="28" fill="#f3a7d7" transform="rotate(16 153 53)"/>' : '<ellipse cx="88" cy="65" rx="22" ry="30" fill="#f8d5f5" stroke="#a76dcc" stroke-width="4" transform="rotate(-20 88 65)"/><ellipse cx="152" cy="65" rx="22" ry="30" fill="#f8d5f5" stroke="#a76dcc" stroke-width="4" transform="rotate(20 152 65)"/>';
+      const wingArt = wings ? '<g fill="#e0d4ff" stroke="#a78bfa" stroke-width="3" stroke-linejoin="round"><path d="M78 143C23 149 10 102 28 92c19-6 30 13 44 22-5-19 8-29 21-13l12 26z"/><path d="M162 143c55 6 68-41 50-51-19-6-30 13-44 22 5-19-8-29-21-13l-12 26z"/></g>' : '';
+      const costume = outfit === 'bow' ? '<g stroke="#cf629b" stroke-width="3" stroke-linejoin="round" fill="#fb91c7"><path d="M120 162c-23-27-38-22-34-2s14 20 34 4c20 16 30 16 34-4s-11-25-34 2z"/><circle cx="120" cy="163" r="7" fill="#fbd879"/></g>' : outfit === 'crown' ? '<path d="m95 60-5-26 19 12 11-22 11 22 19-12-5 26z" fill="#fbd879" stroke="#be8727" stroke-width="3" stroke-linejoin="round"/><circle cx="120" cy="48" r="4" fill="#f2a6d5"/>' : '';
+      return `<svg viewBox="0 0 240 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${ground}<defs><linearGradient id="petFur" x2=".3" y2="1"><stop stop-color="#fff9ff"/><stop offset="1" stop-color="#edc9f0"/></linearGradient></defs>${wingArt}${ears}<ellipse cx="120" cy="141" rx="${big?64:57}" ry="50" fill="url(#petFur)" stroke="#a76dcc" stroke-width="4"/><ellipse cx="90" cy="183" rx="23" ry="11" fill="#f6d8f2" stroke="#a76dcc" stroke-width="3"/><ellipse cx="150" cy="183" rx="23" ry="11" fill="#f6d8f2" stroke="#a76dcc" stroke-width="3"/><ellipse cx="120" cy="113" rx="66" ry="48" fill="url(#petFur)" stroke="#a76dcc" stroke-width="4"/><g fill="#59377e"><ellipse cx="96" cy="116" rx="6" ry="9"/><ellipse cx="144" cy="116" rx="6" ry="9"/></g><g fill="white"><circle cx="94" cy="112" r="2"/><circle cx="142" cy="112" r="2"/></g><ellipse cx="83" cy="132" rx="10" ry="5" fill="#f4a4c9"/><ellipse cx="157" cy="132" rx="10" ry="5" fill="#f4a4c9"/><path d="M113 130q7 8 14 0" stroke="#865497" fill="none" stroke-width="3" stroke-linecap="round"/><path d="m120 78 4 10 11 1-8 7 2 11-9-6-9 6 2-11-8-7 11-1z" fill="#fbd879" stroke="#dda942" stroke-width="1.5"/>${costume}${sparkle(32,54,'#f5c451')}${sparkle(205,64,'#b99af3')}${big?sparkle(199,164,'#f5c451'):''}</svg>`;
+    }
+    function renderPet() {
+      const level = stageFor(pet.gems), next = PET_STAGES[level + 1];
+      document.getElementById('pet-stage-label').textContent = PET_STAGES[level].title;
+      document.getElementById('pet-art').innerHTML = petSvg(level, pet.outfit);
+      document.getElementById('pet-speech').textContent = PET_STAGES[level].speech;
+      document.getElementById('pet-gems').textContent = `💎 ${pet.gems}こ`;
+      const from = PET_STAGES[level].min;
+      const max = next ? next.min - from : 1;
+      const value = next ? pet.gems - from : 1;
+      document.getElementById('pet-progress').style.width = `${value / max * 100}%`;
+      const track = document.getElementById('pet-progress-track');
+      track.setAttribute('aria-valuemax', String(max)); track.setAttribute('aria-valuenow', String(value));
+      document.getElementById('pet-next').textContent = next ? `あと ${next.min - pet.gems}こで ${level === 0 ? 'たまごが かえるよ！' : 'ルルが せいちょうするよ！'}` : 'さいごの すがたに なったよ！ 宝石は まだまだ あつめられるよ。';
+      document.querySelectorAll('[data-outfit]').forEach(b => {
+        b.disabled = pet.gems < OUTFITS[b.dataset.outfit];
+        b.setAttribute('aria-pressed', String(pet.outfit === b.dataset.outfit));
+      });
+    }
+    function chooseOutfit(outfit) {
+      if (!Object.hasOwn(OUTFITS, outfit) || pet.gems < OUTFITS[outfit]) return;
+      pet.outfit = outfit; savePet(); renderPet();
+    }
+    function petPat() {
+      const art = document.getElementById('pet-art');
+      art.classList.remove('petted'); void art.offsetWidth; art.classList.add('petted');
+      document.getElementById('pet-speech').textContent = stageFor(pet.gems) === 0 ? 'たまごが ピカッと ひかったよ！' : petPatMessages[petPatIndex++ % petPatMessages.length];
+    }
+    function showPet(from) { petReturn = from; show('pet-screen'); renderPet(); }
+    function leavePet() { if (petReturn === 'map-screen') showMap(); else show(petReturn); }
+    function awardPet(gems) {
+      if (roundRewarded) return;
+      roundRewarded = true;
+      const old = stageFor(pet.gems);
+      pet.gems += gems; savePet();
+      const level = stageFor(pet.gems);
+      document.getElementById('pet-reward-text').textContent = `💎 宝石 +${gems}こ！`;
+      document.getElementById('pet-reward-detail').textContent = level > old ? (old === 0 ? 'たまごが かえったよ！' : 'ルルが せいちょうしたよ！') : `ぜんぶで ${pet.gems}こ。ペットに あいにいこう！`;
+    }
+
     let dan = 2;
     let problems = [];
     let timer = null;
 
     function show(id) {
       clearTimeout(timer);
-      for (const s of ['start-screen', 'map-screen', 'quiz-screen', 'result-screen']) {
+      for (const s of ['start-screen', 'map-screen', 'quiz-screen', 'result-screen', 'pet-screen']) {
         document.getElementById(s).style.display = s !== id ? 'none' : id === 'map-screen' ? 'block' : 'flex';
       }
       document.getElementById('app').classList.toggle('wide', id === 'map-screen');
@@ -748,6 +894,7 @@
       document.getElementById('reset-btn').style.display = Object.keys(stars).length ? 'flex' : 'none';
       const total = DANS.reduce((t, d) => t + (stars[d] || 0), 0);
       document.getElementById('star-total').textContent = `${total}/${DANS.length * 3}`;
+      document.getElementById('map-gems').textContent = pet.gems;
       const next = DANS.find(d => isOpen(d) && !isClear(d));
       say(!next ? (total === 24 ? 'ぜんぶ パーフェクト！ きみは 九九マスター！' : 'ぜんぶクリア！ つぎは ほし3つを めざそう！')
         : next === 2 ? '2の段から スタートしよう！' : `いいちょうし！ つぎは ${next}の段だよ♪`);
@@ -773,6 +920,7 @@
       for (let i = 1; i <= 9; i++) problems.push({ a: d, b: i, answer: d * i });
       currentIndex = 0;
       correctCount = 0;
+      roundRewarded = false;
       shuffleProblems();
       document.getElementById('dan-name').textContent = `${d}の段`;
       show('quiz-screen');
@@ -897,6 +1045,7 @@
       else if (!isClear(dan)) unlock.textContent = `あと${CLEAR_COUNT - correctCount}問 せいかいで クリア！`;
       else unlock.style.display = 'none';
 
+      awardPet(starCount);
       document.getElementById('result-title').textContent = title;
       document.getElementById('result-score').textContent = `9問中 ${correctCount}問せいかい`;
 
