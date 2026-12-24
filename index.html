@@ -571,6 +571,48 @@
     button:focus-visible { outline: 3px solid #6d28d9; outline-offset: 3px; }
     @media (max-width: 400px) { .pill.pet-entry { padding: 0 8px; font-size: 11px; } }
     @media (max-width: 370px) { .map-sub { margin-top: 45px; } }
+    /* ===== エクストラステージ・ペットの名前 ===== */
+    .extra-link { background: linear-gradient(135deg,#fff3b5,#ffd69f); border: 2px solid #eab553; border-radius: 999px; padding: 11px 17px; min-height: 44px; color: #6d3581; box-shadow: 0 4px 0 #dbab60; font-size: 15px; font-weight: 800; }
+    .map-sub .extra-link { pointer-events: auto; min-height: 36px; padding: 4px 13px; font-size: 13px; border: 2px solid #fff; box-shadow: 0 3px 0 #c69654; }
+    #extra-intro-screen, #extra-quiz-screen, #extra-result-screen { display: none; flex: 1; flex-direction: column; gap: 14px; animation: fadeInUp .4s ease; }
+    #extra-intro-screen, #extra-result-screen { align-items: center; justify-content: center; text-align: center; }
+    .extra-card { width: 100%; background: linear-gradient(145deg,#fff,#fff6e0); border: 3px solid #f4ca6e; border-radius: 28px; padding: 24px 17px; box-shadow: 0 8px 22px #a78bfa33; display: flex; flex-direction: column; align-items: center; gap: 15px; }
+    .extra-medal { font-size: 54px; line-height: 1.2; filter: drop-shadow(0 3px 5px #d4a24377); }
+    .extra-card h2 { color: #7c3aed; font-size: 23px; line-height: 1.3; }
+    .extra-card p { color: #655283; font-size: 15px; line-height: 1.8; }
+    .extra-example { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; align-items: center; font-weight: 800; font-size: 16px; color: #5b21b6; }
+    .extra-example span { background: #e5f7ee; border: 2px solid #53c38d; border-radius: 12px; padding: 8px; color: #176b47; }
+    .extra-example .example-wrong { background: #f6f1f7; border-color: #d9d4dd; color: #645d73; }
+    .extra-example strong { display: block; width: 100%; font-size: 48px; color: #5b21b6; }
+    #extra-quiz-screen .problem-area { gap: 12px; padding: 20px 14px; }
+    #extra-quiz-screen .target-number { font-size: 58px; line-height: 1.12; }
+    #extra-choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .extra-choice { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 65px; padding: 12px 6px; border: 3px solid #dfb6ef; border-radius: 17px; box-shadow: 0 4px 0 #d9a8ed; background: #fdf6ff; color: #6d28a6; font-weight: 800; font-size: 23px; white-space: nowrap; }
+    .extra-choice .extra-check { font-size: 17px; line-height: 1; width: 19px; height: 19px; border: 2px solid #c3a4e1; border-radius: 5px; background: #fff; display: grid; place-items: center; flex-shrink: 0; }
+    .extra-choice.chosen { background: #efe0ff; border-color: #9333ea; box-shadow: 0 4px 0 #a855f7; }
+    .extra-choice.chosen .extra-check { background: #9333ea; border-color: #9333ea; color: white; }
+    .extra-choice:disabled { cursor: default; }
+    .extra-choice.is-correct { background: #d1fae5; border-color: #16a36b; box-shadow: 0 4px 0 #16a36b; color: #047857; }
+    .extra-choice.is-correct .extra-check { background: #16a36b; color: #fff; border-color: #16a36b; }
+    .extra-choice.is-wrong { background: #fee2e2; border-color: #f87171; box-shadow: 0 4px 0 #f87171; color: #b91c1c; }
+    .extra-choice.is-wrong .extra-check { background: #f87171; border-color: #f87171; color: #fff; }
+    .extra-choice.neutral { background: #f4f2f6; border-color: #ddd6e5; box-shadow: 0 3px 0 #ddd6e5; color: #615973; }
+    .extra-action { display: block; align-self: stretch; border-radius: 999px; min-height: 49px; padding: 10px 15px; background: linear-gradient(135deg,#a78bfa,#7c3aed); color: #fff; box-shadow: 0 4px 0 #5b21b6; font-size: 17px; font-weight: 800; }
+    .extra-action:disabled { background: #e6dfee; color: #777082; box-shadow: 0 3px 0 #d4c9df; cursor: default; }
+    #extra-feedback { display: none; background: #fffae6; color: #854d0e; border-radius: 13px; padding: 10px; line-height: 1.55; font-size: 14px; }
+    #extra-feedback.correct { background: #d1fae5; color: #047857; }
+    #extra-feedback strong { display: block; font-size: 17px; }
+    #extra-result-screen .result-runa { width: min(44vw,150px); }
+    #extra-result-screen .pet-reward #extra-reward-text { font-weight: 800; font-size: 18px; }
+    #extra-reward-detail { font-size: 13px; color: #655283; }
+    .pet-name-row { display: flex; justify-content: center; align-items: center; gap: 7px; font-size: 14px; margin-bottom: 4px; color: #6d28d9; }
+    .pet-name-row strong, .pet-stage-label { overflow-wrap: anywhere; }
+    .pet-name-edit { padding: 6px 11px; border: 1px solid #d8b4fe; border-radius: 999px; color: #6d28d9; font-size: 12px; font-weight: 800; background: #fff; flex-shrink: 0; }
+    #pet-name-form { margin: 8px 0; display: flex; align-items: center; gap: 6px; }
+    #pet-name-form[hidden] { display:none; }
+    #pet-name-input { width: 100%; min-width: 0; font: inherit; font-size: 16px; padding: 9px 10px; border: 2px solid #d8b4fe; border-radius: 12px; color: #5b21b6; }
+    #pet-name-form .pet-name-edit { padding: 10px; font-size: 13px; }
+    @media (max-width: 350px) { .extra-choice { font-size: 19px; gap: 5px; padding: 10px 4px; } }
     @media (prefers-reduced-motion: reduce) {
       * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
     }
@@ -587,6 +629,7 @@
       </div>
       <button class="start-btn" onclick="showMap()">はじめる</button>
       <button class="pet-link" onclick="showPet('start-screen')">🐾 まほうのペットに あう</button>
+      <button class="extra-link" onclick="openExtra('start-screen')">✨ エクストラステージ</button>
     </div>
 
     <!-- 段をえらぶマップ -->
@@ -626,7 +669,7 @@
       <button class="pill pet-entry" onclick="showPet('map-screen')">🐾 ペット <span class="pet-mini-gem">💎<span id="map-gems">0</span></span></button>
       <div class="map-head">
         <div class="map-title"><small>かけ算の</small>魔法の冒険</div>
-        <div class="map-sub"><span>段をえらんでね！</span></div>
+        <div class="map-sub"><button class="extra-link" onclick="openExtra('map-screen')">✨ エクストラ</button></div>
       </div>
       <div id="stages"></div>
       <img src="runa.png" alt="るな" class="map-runa">
@@ -644,6 +687,12 @@
       <div class="pet-top"><button class="back-btn" onclick="leavePet()">← もどる</button><h2>まほうのペット</h2><span aria-hidden="true">✨</span></div>
       <div class="pet-room">
         <div class="pet-stage-label" id="pet-stage-label">まほうのたまご</div>
+        <div class="pet-name-row"><strong id="pet-name-label">ルル</strong><button class="pet-name-edit" onclick="editPetName()">✏️ なまえを かえる</button></div>
+        <form id="pet-name-form" hidden onsubmit="setPetName(event)">
+          <input id="pet-name-input" type="text" maxlength="12" aria-label="ペットのなまえ" placeholder="すきな なまえ" required>
+          <button type="submit" class="pet-name-edit">ほぞん</button>
+          <button type="button" class="pet-name-edit" onclick="cancelPetName()">やめる</button>
+        </form>
         <button id="pet-art" onclick="petPat()" aria-label="ペットを なでる"></button>
         <p id="pet-speech" role="status">たまごを なでてみてね！</p>
       </div>
@@ -662,6 +711,48 @@
       </div>
       <p class="pet-rule">九九をさいごまで やると宝石1こ！<br>7問せいかいで2こ、9問せいかいで3こもらえるよ。</p>
       <button class="start-btn" onclick="showMap()">九九のぼうけんへ</button>
+    </div>
+
+    <!-- エクストラステージ -->
+    <div id="extra-intro-screen">
+      <div class="extra-card">
+        <div class="extra-medal" aria-hidden="true">🌟</div>
+        <h2>エクストラステージ</h2>
+        <p>いろいろな段の かけ算で<br>おなじ数になる式を<br><strong>ぜんぶ えらぼう！</strong></p>
+        <div class="extra-example" aria-label="たとえば8なら、1かける8と2かける4が正解">
+          <strong>8</strong><span>✓ 1 × 8</span><span>✓ 2 × 4</span><span class="example-wrong">3 × 3</span>
+        </div>
+        <p>9問にチャレンジ！<br>宝石も あつめられるよ 💎</p>
+        <button class="start-btn" onclick="startExtra()">チャレンジ！</button>
+        <button class="back-btn" onclick="leaveExtra()">← もどる</button>
+      </div>
+    </div>
+    <div id="extra-quiz-screen">
+      <div class="header">
+        <button class="back-btn" onclick="leaveExtra()">← もどる</button>
+        <strong>✨ エクストラ</strong><div id="extra-progress-text">1 / 9</div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="extra-progress-fill" style="width:11%"></div></div>
+      <div class="problem-area">
+        <div class="runa-message" id="extra-message">この数になる式を ぜんぶ えらんでね！</div>
+        <div class="target-number" id="extra-target">8</div>
+        <div class="question-text">いくつでも えらべるよ</div>
+        <div class="choices" id="extra-choices" role="group" aria-label="かけ算の選択肢"></div>
+        <div id="extra-feedback" role="status"></div>
+        <button class="extra-action" id="extra-submit" onclick="submitExtra()" disabled>こたえあわせ</button>
+      </div>
+    </div>
+    <div id="extra-result-screen">
+      <img src="runa.png" alt="るな" class="result-runa">
+      <div class="result-title" id="extra-result-title">チャレンジ クリア！</div>
+      <div class="result-score" id="extra-result-score"></div>
+      <div class="result-score" id="extra-best-score"></div>
+      <div class="pet-reward" aria-live="polite">
+        <div id="extra-reward-text"></div><p id="extra-reward-detail"></p>
+        <button class="pet-link" onclick="showPet('extra-result-screen')">🐾 ペットに あいにいく</button>
+      </div>
+      <button class="again-btn" onclick="startExtra()">もういちど</button>
+      <button class="again-btn home-btn" onclick="showMap()">マップへ</button>
     </div>
 
     <!-- 問題画面 -->
@@ -734,15 +825,19 @@
       { min: 18, title: 'まほうの ルル', speech: 'すてきな まほうのペットに なったよ！' }
     ];
     const OUTFITS = { none: 0, bow: 9, crown: 18 };
+    function normalizePetName(value) {
+      if (typeof value !== 'string') return '';
+      return Array.from(value.trim().replace(/[\u0000-\u001f\u007f]/g,'')).slice(0,12).join('');
+    }
     function loadPet() {
       const seed = DANS.reduce((n, d) => n + Math.min(3, Math.max(0, Number(stars[d]) || 0)), 0);
       try {
         const v = JSON.parse(localStorage.getItem(PET_KEY));
         if (v && Number.isSafeInteger(v.gems) && v.gems >= 0) {
-          return { gems: v.gems, outfit: Object.hasOwn(OUTFITS, v.outfit) && v.gems >= OUTFITS[v.outfit] ? v.outfit : 'none' };
+          return { gems: v.gems, outfit: Object.hasOwn(OUTFITS, v.outfit) && v.gems >= OUTFITS[v.outfit] ? v.outfit : 'none', name: normalizePetName(v.name) || 'ルル' };
         }
       } catch (e) { /* 壊れた記録でも遊べる */ }
-      return { gems: seed, outfit: 'none' };
+      return { gems: seed, outfit: 'none', name: 'ルル' };
     }
     let pet = loadPet();
     function savePet() { try { localStorage.setItem(PET_KEY, JSON.stringify(pet)); } catch (e) {} }
@@ -765,9 +860,12 @@
     }
     function renderPet() {
       const level = stageFor(pet.gems), next = PET_STAGES[level + 1];
-      document.getElementById('pet-stage-label').textContent = PET_STAGES[level].title;
+      const title = level ? PET_STAGES[level].title.replace('ルル', () => pet.name) : PET_STAGES[level].title;
+      document.getElementById('pet-stage-label').textContent = title;
+      document.getElementById('pet-name-label').textContent = 'なまえ：' + pet.name;
+      document.getElementById('pet-name-form').hidden = true;
       document.getElementById('pet-art').innerHTML = petSvg(level, pet.outfit);
-      document.getElementById('pet-speech').textContent = PET_STAGES[level].speech;
+      document.getElementById('pet-speech').textContent = PET_STAGES[level].speech.replace('ルル', () => pet.name);
       document.getElementById('pet-gems').textContent = `💎 ${pet.gems}こ`;
       const from = PET_STAGES[level].min;
       const max = next ? next.min - from : 1;
@@ -775,11 +873,24 @@
       document.getElementById('pet-progress').style.width = `${value / max * 100}%`;
       const track = document.getElementById('pet-progress-track');
       track.setAttribute('aria-valuemax', String(max)); track.setAttribute('aria-valuenow', String(value));
-      document.getElementById('pet-next').textContent = next ? `あと ${next.min - pet.gems}こで ${level === 0 ? 'たまごが かえるよ！' : 'ルルが せいちょうするよ！'}` : 'さいごの すがたに なったよ！ 宝石は まだまだ あつめられるよ。';
+      document.getElementById('pet-next').textContent = next ? `あと ${next.min - pet.gems}こで ${level === 0 ? 'たまごが かえるよ！' : pet.name + 'が せいちょうするよ！'}` : 'さいごの すがたに なったよ！ 宝石は まだまだ あつめられるよ。';
       document.querySelectorAll('[data-outfit]').forEach(b => {
         b.disabled = pet.gems < OUTFITS[b.dataset.outfit];
         b.setAttribute('aria-pressed', String(pet.outfit === b.dataset.outfit));
       });
+    }
+    function editPetName() {
+      const form = document.getElementById('pet-name-form'), input = document.getElementById('pet-name-input');
+      input.value = pet.name;
+      form.hidden = false; input.focus(); input.select();
+    }
+    function cancelPetName() { document.getElementById('pet-name-form').hidden = true; }
+    function setPetName(event) {
+      event.preventDefault();
+      const value = normalizePetName(document.getElementById('pet-name-input').value);
+      if (!value) return;
+      pet.name = value; savePet(); renderPet();
+      document.getElementById('pet-speech').textContent = 'すてきな なまえを ありがとう！';
     }
     function chooseOutfit(outfit) {
       if (!Object.hasOwn(OUTFITS, outfit) || pet.gems < OUTFITS[outfit]) return;
@@ -792,14 +903,18 @@
     }
     function showPet(from) { petReturn = from; show('pet-screen'); renderPet(); }
     function leavePet() { if (petReturn === 'map-screen') showMap(); else show(petReturn); }
-    function awardPet(gems) {
-      if (roundRewarded) return;
-      roundRewarded = true;
+    function creditPet(gems) {
       const old = stageFor(pet.gems);
       pet.gems += gems; savePet();
       const level = stageFor(pet.gems);
+      return level > old ? (old === 0 ? 'たまごが かえったよ！' : pet.name + 'が せいちょうしたよ！') : `ぜんぶで ${pet.gems}こ。ペットに あいにいこう！`;
+    }
+    function awardPet(gems) {
+      if (roundRewarded) return;
+      roundRewarded = true;
+      const message = creditPet(gems);
       document.getElementById('pet-reward-text').textContent = `💎 宝石 +${gems}こ！`;
-      document.getElementById('pet-reward-detail').textContent = level > old ? (old === 0 ? 'たまごが かえったよ！' : 'ルルが せいちょうしたよ！') : `ぜんぶで ${pet.gems}こ。ペットに あいにいこう！`;
+      document.getElementById('pet-reward-detail').textContent = message;
     }
 
     let dan = 2;
@@ -808,7 +923,7 @@
 
     function show(id) {
       clearTimeout(timer);
-      for (const s of ['start-screen', 'map-screen', 'quiz-screen', 'result-screen', 'pet-screen']) {
+      for (const s of ['start-screen', 'map-screen', 'quiz-screen', 'result-screen', 'pet-screen', 'extra-intro-screen', 'extra-quiz-screen', 'extra-result-screen']) {
         document.getElementById(s).style.display = s !== id ? 'none' : id === 'map-screen' ? 'block' : 'flex';
       }
       document.getElementById('app').classList.toggle('wide', id === 'map-screen');
@@ -1055,6 +1170,111 @@
         const span = document.createElement('span');
         span.textContent = '⭐';
         starsEl.appendChild(span);
+      }
+    }
+
+    // 1〜9 の段をミックス。異なる組み合わせが2つ以上ある答えを選ぶ。
+    const EXTRA_KEY = 'runa-kuku-extra-best-v1';
+    const FACTS = [];
+    for (let a = 1; a <= 9; a++) for (let b = 1; b <= 9; b++) FACTS.push({a,b});
+    const pairKey = f => `${f.a}x${f.b}`;
+    const pairText = f => `${f.a} × ${f.b}`;
+    const EXTRA_TARGETS = Array.from(new Set(FACTS.filter(f=>f.a<=f.b).map(f=>f.a*f.b))).filter(n=>FACTS.filter(f=>f.a<=f.b && f.a*f.b===n).length>=2);
+    function shuffleExtra(list) {
+      const a = list.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i],a[j]] = [a[j],a[i]];
+      }
+      return a;
+    }
+    function makeExtraQuestion(target, example = false) {
+      if (example) return {target:8, choices:[{a:1,b:8},{a:2,b:4},{a:3,b:3}]};
+      const canon = FACTS.filter(f=>f.a<=f.b && f.a*f.b===target);
+      let correct = canon.map(f=>Math.random()<.5?{a:f.b,b:f.a}:f);
+      // ときどき反対の式も正解にする。正解の数を固定せず、全部考えてもらう。
+      const reversible = correct.filter(f=>f.a!==f.b);
+      if (reversible.length && Math.random()<.40) {
+        const f = shuffleExtra(reversible)[0]; correct.push({a:f.b,b:f.a});
+      }
+      const near = FACTS.filter(f=>f.a*f.b!==target && f.a<=f.b)
+        .sort((a,b)=>Math.abs(a.a*a.b-target)-Math.abs(b.a*b.b-target)).slice(0,14);
+      const wrong = shuffleExtra(near).slice(0,2).map(f=>Math.random()<.5?{a:f.b,b:f.a}:f);
+      return {target,choices:shuffleExtra([...correct,...wrong])};
+    }
+    let extraReturn = 'map-screen';
+    let extraQuestions = [], extraIndex = 0, extraCorrect = 0, extraSelected = new Set(), extraAnswered = false, extraRewarded = false;
+    let extraBest = null;
+    try { const record = localStorage.getItem(EXTRA_KEY); if (record !== null) extraBest = Math.max(0,Math.min(9,Number(record)||0)); } catch(e) {}
+    function openExtra(from) { extraReturn = from; show('extra-intro-screen'); }
+    function leaveExtra() { if(extraReturn==='start-screen') goStart(); else showMap(); }
+    function startExtra() {
+      const targets = shuffleExtra(EXTRA_TARGETS);
+      extraQuestions = extraBest === null ? [makeExtraQuestion(8,true),...targets.filter(n=>n!==8).map(n=>makeExtraQuestion(n))] : targets.map(n=>makeExtraQuestion(n));
+      extraIndex = 0; extraCorrect = 0; extraRewarded = false;
+      show('extra-quiz-screen'); showExtraQuestion();
+    }
+    function showExtraQuestion() {
+      extraSelected = new Set(); extraAnswered = false;
+      const q = extraQuestions[extraIndex];
+      document.getElementById('extra-progress-text').textContent = `${extraIndex+1} / ${extraQuestions.length}`;
+      document.getElementById('extra-progress-fill').style.width = `${(extraIndex+1)/extraQuestions.length*100}%`;
+      document.getElementById('extra-target').textContent = q.target;
+      document.getElementById('extra-message').textContent = 'この数になる式を ぜんぶ えらんでね！';
+      const box = document.getElementById('extra-choices'); box.innerHTML = '';
+      q.choices.forEach((f,i)=>{
+        const b = document.createElement('button');
+        b.className = 'extra-choice'; b.dataset.index = String(i);
+        b.setAttribute('aria-pressed','false');
+        const tick = document.createElement('span'); tick.className='extra-check'; tick.setAttribute('aria-hidden','true');
+        b.append(tick, document.createTextNode(pairText(f)));
+        b.onclick = ()=> toggleExtra(i,b,tick); box.appendChild(b);
+      });
+      const feedback = document.getElementById('extra-feedback'); feedback.style.display='none'; feedback.className=''; feedback.textContent='';
+      const action = document.getElementById('extra-submit'); action.disabled=true; action.textContent='こたえあわせ';
+    }
+    function toggleExtra(i,b,tick) {
+      if(extraAnswered) return;
+      if(extraSelected.has(i)) extraSelected.delete(i); else extraSelected.add(i);
+      const on=extraSelected.has(i);
+      b.classList.toggle('chosen',on); b.setAttribute('aria-pressed',String(on)); tick.textContent=on?'✓':'';
+      document.getElementById('extra-submit').disabled=extraSelected.size===0;
+    }
+    function submitExtra() {
+      if(extraAnswered) {
+        extraIndex++;
+        if(extraIndex>=extraQuestions.length) showExtraResult(); else showExtraQuestion();
+        return;
+      }
+      if(extraSelected.size===0) return;
+      extraAnswered=true;
+      const q=extraQuestions[extraIndex];
+      const right=q.choices.map((f,i)=>f.a*f.b===q.target?i:-1).filter(i=>i>=0);
+      const perfect=extraSelected.size===right.length && right.every(i=>extraSelected.has(i));
+      if(perfect) extraCorrect++;
+      document.querySelectorAll('#extra-choices .extra-choice').forEach((b,i)=>{
+        const valid=right.includes(i);
+        b.disabled=true; b.classList.add(valid?'is-correct':extraSelected.has(i)?'is-wrong':'neutral');
+        b.querySelector('.extra-check').textContent=valid?'✓':extraSelected.has(i)?'×':'';
+      });
+      const feedback=document.getElementById('extra-feedback'); feedback.className=perfect?'correct':''; feedback.style.display='block';
+      const title=document.createElement('strong'); title.textContent=perfect?'ぜんぶ せいかい！✨':'おしい！ せいかいは これだよ';
+      const formulas=document.createElement('div'); formulas.textContent=right.map(i=>pairText(q.choices[i])+' = '+q.target).join(' ／ ');
+      feedback.replaceChildren(title,formulas);
+      const action=document.getElementById('extra-submit'); action.disabled=false; action.textContent=extraIndex===extraQuestions.length-1?'けっかを みる':'つぎへ';
+    }
+    function showExtraResult() {
+      show('extra-result-screen');
+      document.getElementById('extra-result-title').textContent=extraCorrect===9?'パーフェクト！':'チャレンジ クリア！';
+      document.getElementById('extra-result-score').textContent=`9問中 ${extraCorrect}問 ぜんぶせいかい`;
+      extraBest=Math.max(extraBest||0,extraCorrect);
+      try { localStorage.setItem(EXTRA_KEY,String(extraBest)); } catch(e) {}
+      document.getElementById('extra-best-score').textContent=`ベストきろく：${extraBest} / 9`;
+      if(!extraRewarded) {
+        extraRewarded=true;
+        const gems=extraCorrect===9?3:extraCorrect>=7?2:1;
+        document.getElementById('extra-reward-text').textContent=`💎 宝石 +${gems}こ！`;
+        document.getElementById('extra-reward-detail').textContent=creditPet(gems);
       }
     }
 
