@@ -735,7 +735,7 @@
       <svg class="deco friend star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10 62 36 90 40 69 59 75 87 50 73 25 87 31 59 10 40 38 36Z" fill="#7cc4fa" stroke="#7cc4fa" stroke-width="12" stroke-linejoin="round"/><circle cx="40" cy="50" r="4" fill="#23447c"/><circle cx="60" cy="50" r="4" fill="#23447c"/><path d="M45 58q5 6 10 0" fill="none" stroke="#23447c" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="58" r="5" fill="#f9a8d4"/><circle cx="68" cy="58" r="5" fill="#f9a8d4"/></svg>
 
       <button class="pill left" onclick="goStart()">ホーム</button>
-      <button class="pill reset" id="reset-btn" onclick="document.getElementById('reset-dialog').showModal()">さいしょから</button>
+      <button class="pill reset" id="reset-btn" onclick="document.getElementById('reset-dialog').showModal()">リセット</button>
       <div class="pill right"><span aria-hidden="true">⭐</span><span id="star-total">0/24</span></div>
       <button class="pill pet-entry" onclick="showPet('map-screen')">🐾 ペット <span class="pet-mini-gem">💎<span id="map-gems">0</span></span></button>
       <button class="pill rescue-entry" onclick="openRescue('map-screen')">🌟 レスキュー <span class="rescue-count" id="map-rescue-count">0</span></button>
@@ -1213,7 +1213,7 @@
 
     function showMap() {
       show('map-screen');
-      // きろくがあるときだけ「さいしょから」を出す
+      // きろくがあるときだけ「リセット」を出す
       document.getElementById('reset-btn').style.display = Object.keys(stars).length ? 'flex' : 'none';
       const total = DANS.reduce((t, d) => t + (stars[d] || 0), 0);
       document.getElementById('star-total').textContent = `${total}/${DANS.length * 3}`;
