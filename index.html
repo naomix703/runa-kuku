@@ -22,7 +22,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      overflow-x: hidden;
+      overflow-x: clip;
       color: #4a3f6b;
     }
 
@@ -93,8 +93,9 @@
       width: 220px;
       height: auto;
       filter: drop-shadow(0 8px 16px rgba(192, 38, 211, 0.25));
-      animation: bounceIn 0.7s ease;
+      animation: bounceIn .7s ease, homeRunaFloat 4s ease-in-out .7s infinite;
     }
+    @keyframes homeRunaFloat {0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 
     .title {
       font-size: 26px;
@@ -142,6 +143,13 @@
       color: #7c3aed;
     }
 
+    #quiz-screen .header,#extra-quiz-screen .header,#rescue-quiz-screen .header {
+      position:sticky;top:0;z-index:12;background:#f6e8faee;border-radius:22px;
+      padding:5px 8px;min-height:49px;box-shadow:0 3px 10px #a78bfa28;backdrop-filter:blur(6px);
+    }
+    .pause-btn{background:#fff;color:#7042b7;border:2px solid #d0b2f4;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:800;min-height:39px}
+    .pause-footer{align-self:center;background:none;color:#7751a8;font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:6px 12px;}
+    .resume-tag{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);z-index:2;white-space:nowrap;padding:2px 8px;background:#fff7d2;border:1.5px solid #e3b455;border-radius:999px;color:#7f44a2;font-size:clamp(9px,2.5vw,12px);font-weight:800;box-shadow:0 2px 0 #bd9a55;pointer-events:none;}
     .progress-bar {
       height: 10px;
       background: #f5d0fe;
@@ -629,7 +637,12 @@
     @keyframes portalShimmer { 0%,100% { opacity: .75; } 50% { opacity: 1; } }
     .extra-portal .portal-label { position: absolute; left: 50%; bottom: -1px; transform: translateX(-50%); padding: 3px 10px; white-space: nowrap; border: 2px solid #f5c662; border-radius: 999px; background: linear-gradient(180deg,#fff9da,#f9dd9b); box-shadow: 0 2px 0 #b97845, 0 0 0 1.5px #fff; color: #5b298d; font-size: 12px; font-weight: 800; line-height: 1.2; }
     .extra-portal:focus-visible { border-radius: 28px; outline-offset: 2px; }
-    #start-screen .extra-portal { margin-top: -6px; height: 110px; width: 146px; }
+    .extra-portal .portal-lock { display: none; }
+    .extra-portal.locked .portal-lock { display: inline; }
+    .extra-portal.locked .portal-shine { animation: none; opacity: .3; }
+    .extra-portal.locked .portal-label { background: linear-gradient(180deg,#f8f7fc,#dedee8); border-color:#a3a8bd; color:#57536a; box-shadow:0 2px 0 #8e8da1,0 0 0 1.5px #fff; }
+    .extra-portal.locked { cursor: not-allowed; }
+    .extra-portal.locked.nope { animation: shake .35s ease; }
     .map-sub .extra-portal { width: 102px; height: 100px; pointer-events: auto; }
     .map-sub .extra-portal .portal-label { font-size: 11px; padding: 3px 9px; }
     @media(max-height:740px) { .map-sub .extra-portal { width: 86px; height: 76px; } }
@@ -649,7 +662,6 @@
     .pill.rescue-entry { left:10px; top:106px; background:#fff8dd; border-color:#e7c66b; color:#69439a; font-size:12px; min-height:36px; z-index:6; }
     .rescue-count { display:inline-grid; place-items:center; min-width:20px; padding:1px 5px; border-radius:999px; color:#fff; background:#9a57df; font-weight:800; }
     .rescue-link { background:#fff8dd; color:#6d28a6; border:2px solid #ecc76f; border-radius:999px; box-shadow:0 3px 0 #d8a750; padding:11px 18px; min-height:44px; font-size:15px; font-weight:800; }
-    #start-screen .rescue-link { margin-top:-2px; }
     #rescue-intro-screen,#rescue-result-screen,#rescue-quiz-screen { display:none; flex:1; flex-direction:column; gap:14px; animation:fadeInUp .4s ease; }
     #rescue-intro-screen,#rescue-result-screen { align-items:center; justify-content:center; text-align:center; }
     .rescue-card { width:100%; padding:18px 18px 21px; background:linear-gradient(145deg,#fff,#fff3d5); border:3px solid #f0c767; border-radius:28px; box-shadow:0 8px 24px #a78bfa33; display:flex; flex-direction:column; align-items:center; text-align:center; gap:12px; }
@@ -692,40 +704,8 @@
         <div class="subtitle">かけ算の ぼうけんに でかけよう！</div>
       </div>
       <button class="start-btn" onclick="showMap()">はじめる</button>
-      <button class="pet-link" onclick="showPet('start-screen')">🐾 まほうのペットに あう</button>
-      <button class="rescue-link" onclick="openRescue('start-screen')">🌟 九九レスキュー</button>
-      <button class="extra-portal" onclick="openExtra('start-screen')" aria-label="✨ エクストラステージ">
-        <svg class="portal-art" viewBox="0 0 120 122" aria-hidden="true">
-          <defs>
-            <linearGradient id="frame-start" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5b9"/><stop offset=".45" stop-color="#efb751"/><stop offset="1" stop-color="#fff2ae"/></linearGradient>
-            <linearGradient id="sky-start" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7d4bd1"/><stop offset=".48" stop-color="#c48bf3"/><stop offset="1" stop-color="#70d9fa"/></linearGradient>
-            <linearGradient id="door-start" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbc9f1"/><stop offset="1" stop-color="#a87be6"/></linearGradient>
-            <radialGradient id="halo-start"><stop stop-color="#fffac9" stop-opacity=".9"/><stop offset=".65" stop-color="#f0bbff" stop-opacity=".65"/><stop offset="1" stop-color="#f1d8ff" stop-opacity="0"/></radialGradient>
-          </defs>
-          <ellipse class="portal-shine" cx="60" cy="54" rx="58" ry="54" fill="url(#halo-start)"/>
-          <g fill="#fff6c9" stroke="#dca343" stroke-width="1" stroke-linejoin="round">
-            <path d="M13 22 15 29 22 31 15 33 13 40 11 33 4 31 11 29Z"/><path d="M104 13 106 20 113 22 106 24 104 31 102 24 95 22 102 20Z"/><path d="M107 68 109 74 115 76 109 78 107 84 105 78 99 76 105 74Z"/>
-          </g>
-          <g fill="#fff" stroke="#dbcef6" stroke-width="1.5">
-            <ellipse cx="60" cy="103" rx="49" ry="12"/><circle cx="28" cy="94" r="13"/><circle cx="94" cy="96" r="14"/><circle cx="46" cy="92" r="16"/><circle cx="78" cy="95" r="17"/>
-          </g>
-          <!-- golden arched gateway -->
-          <path d="M24 93V49a36 36 0 0 1 72 0v44Z" fill="url(#frame-start)" stroke="#a97634" stroke-width="2.5"/>
-          <path d="M31 93V50a29 29 0 0 1 58 0v43Z" fill="#f4d7ff" stroke="#fff7df" stroke-width="2"/>
-          <path d="M35 91V51a25 25 0 0 1 50 0v40Z" fill="url(#sky-start)" stroke="#8356bb" stroke-width="2"/>
-          <!-- starry world beyond the doorway -->
-          <g class="portal-shine" fill="#fff9d1"><path d="M69 33l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/><circle cx="75" cy="70" r="2"/><circle cx="63" cy="57" r="1.5"/><path d="m77 51 1.4 4.6 4.6 1.4-4.6 1.4L77 63l-1.4-4.6L71 57l4.6-1.4z"/></g>
-          <path d="M56 90q10-14 29-23v24Z" fill="#fce0ff" opacity=".65"/>
-          <!-- ajar enchanted door -->
-          <path d="M35 51q4-17 14-21l9 7V91l-23 0Z" fill="url(#door-start)" stroke="#9369c9" stroke-width="2.1" stroke-linejoin="round"/>
-          <path d="M39 52q3-10 10-15l5 4v45H39Z" fill="none" stroke="#fceac8" stroke-width="1.6"/>
-          <circle cx="52" cy="65" r="3" fill="#f8d67b" stroke="#a46a30" stroke-width="1.2"/>
-          <rect x="22" y="89" width="76" height="5" rx="2.5" fill="#f6cd76" stroke="#be8e4f" stroke-width="1.5"/><rect x="17" y="94" width="86" height="6" rx="3" fill="#fff0c4" stroke="#c99351" stroke-width="1.5"/>
-          <!-- sparkling star crest -->
-          <path d="M60 1 64 12 76 12 66 19 70 30 60 23 50 30 54 19 44 12 56 12Z" fill="#fff09e" stroke="#ba8031" stroke-width="2" stroke-linejoin="round"/>
-          <circle cx="60" cy="16" r="4.2" fill="#f69ada" stroke="#d66eaa" stroke-width="1"/>
-        </svg><span class="portal-label">エクストラステージ</span>
-      </button>
+      <button class="pet-link" onclick="showPet('start-screen')">🐾 ペットを みる</button>
+
     </div>
 
     <!-- 段をえらぶマップ -->
@@ -765,7 +745,7 @@
           <span class="title-twinkle left" aria-hidden="true">✦</span><span class="title-twinkle right" aria-hidden="true">✦</span>
           <small>かけ算の</small><span class="map-title-main">魔法の冒険</span>
         </div>
-        <div class="map-sub"><button class="extra-portal" onclick="openExtra('map-screen')" aria-label="✨ エクストラ">
+        <div class="map-sub"><button class="extra-portal locked" id="extra-gate" onclick="openExtra('map-screen')" aria-label="エクストラ まだひらいていません。9の段までクリアするとひらくよ" aria-disabled="true">
         <svg class="portal-art" viewBox="0 0 120 122" aria-hidden="true">
           <defs>
             <linearGradient id="frame-map" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5b9"/><stop offset=".45" stop-color="#efb751"/><stop offset="1" stop-color="#fff2ae"/></linearGradient>
@@ -795,7 +775,21 @@
           <!-- sparkling star crest -->
           <path d="M60 1 64 12 76 12 66 19 70 30 60 23 50 30 54 19 44 12 56 12Z" fill="#fff09e" stroke="#ba8031" stroke-width="2" stroke-linejoin="round"/>
           <circle cx="60" cy="16" r="4.2" fill="#f69ada" stroke="#d66eaa" stroke-width="1"/>
-        </svg><span class="portal-label">エクストラ</span>
+          <!-- Locked portal: closed doors, crossed chains and a silver padlock. -->
+          <g class="portal-lock" aria-hidden="true">
+            <path d="M35 91V51a25 25 0 0 1 50 0v40Z" fill="#a9a4c7" stroke="#716b94" stroke-width="2"/>
+            <path d="M39 87V51a21 21 0 0 1 42 0v36Z" fill="#c3bde0" stroke="#eee7ff" stroke-width="1.8"/>
+            <path d="M60 27V91M44 54V81H55V47M76 54V81H65V47" fill="none" stroke="#8d86ae" stroke-width="1.5" stroke-linejoin="round"/>
+            <g fill="none" stroke-linecap="round">
+              <path d="M25 43 96 87M95 43 24 87" stroke="#8a6420" stroke-width="8" stroke-dasharray="7 5"/>
+              <path d="M25 43 96 87M95 43 24 87" stroke="#f1cd72" stroke-width="4.5" stroke-dasharray="7 5"/>
+            </g>
+            <path d="M51 62v-7a9 9 0 0 1 18 0v7" fill="none" stroke="#6d7085" stroke-width="6" stroke-linecap="round"/>
+            <rect x="45" y="61" width="30" height="25" rx="5" fill="#a7adc3" stroke="#64677e" stroke-width="2"/>
+            <path d="M48 65h24" stroke="#e9edf9" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="60" cy="72" r="3.5" fill="#52566f"/><path d="M60 74v6" stroke="#52566f" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </svg><span class="portal-label">エクストラ 🔒</span>
       </button></div>
       </div>
       <div id="stages"></div>
@@ -856,7 +850,7 @@
     </div>
     <div id="extra-quiz-screen">
       <div class="header">
-        <button class="back-btn" onclick="leaveExtra()">← もどる</button>
+        <button class="pause-btn" onclick="pauseRound('extra')">⏸ 中断</button>
         <strong>✨ エクストラ</strong><div id="extra-progress-text">1 / 9</div>
       </div>
       <div class="progress-bar"><div class="progress-fill" id="extra-progress-fill" style="width:11%"></div></div>
@@ -867,6 +861,7 @@
         <div class="choices" id="extra-choices" role="group" aria-label="かけ算の選択肢"></div>
         <div id="extra-feedback" role="status"></div>
         <button class="extra-action" id="extra-submit" onclick="submitExtra()" disabled>こたえあわせ</button>
+        <button class="pause-footer" onclick="pauseRound('extra')">いったん中断する</button>
       </div>
     </div>
     <div id="extra-result-screen">
@@ -897,7 +892,7 @@
       </div>
     </div>
     <div id="rescue-quiz-screen">
-      <div class="header"><button class="back-btn" onclick="leaveRescue()">← もどる</button><strong>🌟 レスキュー</strong><div id="rescue-progress-text">1 / 5</div></div>
+      <div class="header"><button class="pause-btn" onclick="pauseRound('rescue')">⏸ 中断</button><strong>🌟 レスキュー</strong><div id="rescue-progress-text">1 / 5</div></div>
       <div class="progress-bar"><div class="progress-fill" id="rescue-progress-fill"></div></div>
       <div class="problem-area">
         <div class="rescue-art" id="rescue-quiz-art" aria-hidden="true"></div>
@@ -906,6 +901,7 @@
         <div id="rescue-choices" role="group" aria-label="九九の答えの選択肢"></div>
         <div id="rescue-feedback" role="status"></div>
         <button class="extra-action" id="rescue-next" onclick="nextRescue()" style="display:none">つぎへ</button>
+        <button class="pause-footer" onclick="pauseRound('rescue')">いったん中断する</button>
       </div>
     </div>
     <div id="rescue-result-screen">
@@ -923,7 +919,7 @@
     <!-- 問題画面 -->
     <div id="quiz-screen">
       <div class="header">
-        <button class="back-btn" onclick="showMap()">← マップ</button>
+        <button class="pause-btn" onclick="pauseRound('normal')">⏸ 中断</button>
         <div id="dan-name">2の段</div>
         <div id="progress-text">1 / 9</div>
       </div>
@@ -938,6 +934,7 @@
         <div class="hint" id="hint"></div>
         <div class="choices" id="choices"></div>
         <button class="next-btn" id="next-btn" onclick="nextProblem()">つぎへ</button>
+        <button class="pause-footer" onclick="pauseRound('normal')">いったん中断する</button>
       </div>
     </div>
 
@@ -978,8 +975,43 @@
     function saveStars() {
       try { localStorage.setItem(SAVE_KEY, JSON.stringify(stars)); } catch (e) { /* 保存できなくても遊べる */ }
     }
+    const ROUND_KEY='runa-kuku-rounds-v1';
+    let rounds={};
+    try{const v=JSON.parse(localStorage.getItem(ROUND_KEY));if(v&&typeof v==='object'&&!Array.isArray(v)) rounds=v;}catch(e){}
+    function writeRounds(){try{localStorage.setItem(ROUND_KEY,JSON.stringify(rounds));}catch(e){}}
+    function saveRound(key,questions,index,correct,choices=[]){
+      rounds[key]={questions,index,correct,choices};writeRounds();
+    }
+    function dropRound(key){delete rounds[key];writeRounds();}
+    function readRound(key){
+      const r=rounds[key],len=r?.questions?.length;
+      if(!r||!Array.isArray(r.questions)||!len||len>9||!Number.isInteger(r.index)||r.index<0||r.index>len||!Number.isInteger(r.correct)||r.correct<0||r.correct>r.index)return null;
+      const fact=f=>f&&Number.isInteger(f.a)&&f.a>=1&&f.a<=9&&Number.isInteger(f.b)&&f.b>=1&&f.b<=9;
+      if(key==='extra'){
+        if(len!==9||!r.questions.every(q=>q&&Number.isInteger(q.target)&&q.target>=1&&q.target<=81&&Array.isArray(q.choices)&&q.choices.length>=2&&q.choices.length<=10&&q.choices.every(fact)&&q.choices.some(f=>f.a*f.b===q.target)))return null;
+      }else if(!r.questions.every(fact))return null;
+      if(key.startsWith('normal-')){
+        if(len!==9||!r.questions.every(f=>f.a===Number(key.slice(7))&&f.answer===f.a*f.b))return null;
+      }
+      return r;
+    }
+    function pauseRound(mode) {
+      // The checkpoint already reflects every displayed question and submitted answer.
+      // showMap stops the automatic next-question timer before switching screens.
+      showMap();
+      const stage=mode==='normal'?dan+'の段':mode==='extra'?'エクストラ':'レスキュー';
+      say('きろくを のこしたよ！ '+stage+' をえらぶと つづきから できるよ。');
+    }
     const isClear = dan => (stars[dan] || 0) >= 2;
     const isOpen = dan => dan === 2 || isClear(dan) || isClear(dan - 1);
+    const isExtraOpen = () => DANS.every(isClear);
+    function refreshExtraGate() {
+      const gate=document.getElementById('extra-gate'), open=isExtraOpen();
+      gate.classList.toggle('locked',!open);
+      gate.setAttribute('aria-disabled',String(!open));
+      gate.setAttribute('aria-label',open?'✨ エクストラ':'エクストラ まだひらいていません。9の段までクリアするとひらくよ');
+      gate.querySelector('.portal-label').textContent=open?(readRound('extra')?'つづきから':'エクストラ'):'エクストラ 🔒';
+    }
 
     // ペットのきろくは、九九のほしとは別に保存する。
     // 最初のアップデートでは、いままでのほしも宝石にしてあげる。
@@ -1142,6 +1174,10 @@
         b.style.top = pos[i][1] + '%';
         b.setAttribute('aria-label', `${d}の段 ` + (isOpen(d) ? `ほし${stars[d] || 0}こ` : 'まだひらいていません'));
         b.innerHTML = stageSvg(d);
+        if(isOpen(d)&&readRound('normal-'+d)){
+          const tag=document.createElement('span');tag.className='resume-tag';tag.textContent='つづきから';b.appendChild(tag);
+          b.setAttribute('aria-label',b.getAttribute('aria-label')+' つづきから');
+        }
         b.onclick = () => {
           if (isOpen(d)) return startQuiz(d);
           say(`${d}の段は、${d - 1}の段を クリアすると ひらくよ！`);
@@ -1169,6 +1205,7 @@
 
     function resetStars() {
       stars = {};
+      rounds={};writeRounds();
       saveStars();
       document.getElementById('reset-dialog').close();
       showMap();
@@ -1182,8 +1219,9 @@
       document.getElementById('star-total').textContent = `${total}/${DANS.length * 3}`;
       document.getElementById('map-gems').textContent = pet.gems;
       document.getElementById('map-rescue-count').textContent = pendingRescueCount();
+      refreshExtraGate();
       const next = DANS.find(d => isOpen(d) && !isClear(d));
-      say(!next ? (total === 24 ? 'ぜんぶ パーフェクト！ きみは 九九マスター！' : 'ぜんぶクリア！ つぎは ほし3つを めざそう！')
+      say(!next ? (total === 24 ? 'ぜんぶ パーフェクト！ きみは 九九マスター！' : 'ぜんぶクリア！ まほうの扉が ひらいたよ！')
         : next === 2 ? '2の段から スタートしよう！' : `いいちょうし！ つぎは ${next}の段だよ♪`);
       drawMap();
     }
@@ -1203,18 +1241,21 @@
 
     function startQuiz(d) {
       dan = d;
-      problems = [];
-      for (let i = 1; i <= 9; i++) problems.push({ a: d, b: i, answer: d * i });
-      currentIndex = 0;
-      correctCount = 0;
+      const saved=readRound('normal-'+d);
       roundRewarded = false;
-      shuffleProblems();
+      if(saved){problems=saved.questions;currentIndex=saved.index;correctCount=saved.correct;}
+      else{
+        problems = [];
+        for (let i = 1; i <= 9; i++) problems.push({ a: d, b: i, answer: d * i });
+        currentIndex = 0;correctCount = 0;shuffleProblems();
+      }
       document.getElementById('dan-name').textContent = `${d}の段`;
+      if(currentIndex>=problems.length){showResult();return;}
       show('quiz-screen');
-      showProblem();
+      showProblem(saved?.choices);
     }
 
-    function showProblem() {
+    function showProblem(savedChoices) {
       answered = false;
       const p = problems[currentIndex];
 
@@ -1235,7 +1276,7 @@
       document.getElementById('next-btn').style.display = 'none';
 
       const correctText = `${p.a} × ${p.b}`;
-      const choices = [correctText];
+      let choices = [correctText];
 
       while (choices.length < 3) {
         const wrongB = Math.floor(Math.random() * 9) + 1;
@@ -1246,6 +1287,8 @@
       }
 
       choices.sort(() => Math.random() - 0.5);
+      if(Array.isArray(savedChoices)&&savedChoices.length===3&&new Set(savedChoices).size===3&&savedChoices.includes(correctText)&&savedChoices.every(c=>typeof c==='string'&&new RegExp('^'+p.a+' × [1-9]$').test(c)))choices=savedChoices;
+      saveRound('normal-'+dan,problems,currentIndex,correctCount,choices);
 
       const choicesEl = document.getElementById('choices');
       choicesEl.innerHTML = '';
@@ -1295,6 +1338,7 @@
         nextBtn.textContent = currentIndex === problems.length - 1 ? 'けっかを見る' : 'つぎへ';
         nextBtn.style.display = 'block';
       }
+      saveRound('normal-'+dan,problems,currentIndex+1,correctCount);
     }
 
     function nextProblem() {
@@ -1307,6 +1351,7 @@
     }
 
     function showResult() {
+      dropRound('normal-'+dan);
       show('result-screen');
 
       const ratio = correctCount / 9;
@@ -1324,11 +1369,13 @@
       // きろくをのこして、つぎの段をひらく
       const hadNext = dan < 9 && isOpen(dan + 1);
       const wasClear = isClear(dan);
+      const hadExtra = isExtraOpen();
       stars[dan] = Math.max(stars[dan] || 0, starCount);
       saveStars();
       const unlock = document.getElementById('unlock');
       unlock.style.display = 'block';
-      if (dan < 9 && !hadNext && isOpen(dan + 1)) unlock.textContent = `🔓 ${dan + 1}の段が ひらいたよ！`;
+      if (!hadExtra && isExtraOpen()) unlock.textContent = '🎉 まほうの扉が ひらいたよ！ エクストラへ！';
+      else if (dan < 9 && !hadNext && isOpen(dan + 1)) unlock.textContent = `🔓 ${dan + 1}の段が ひらいたよ！`;
       else if (dan === 9 && !wasClear && isClear(9)) unlock.textContent = '🎉 ぜんぶの段を クリア！';
       else if (!isClear(dan)) unlock.textContent = `あと${CLEAR_COUNT - correctCount}問 せいかいで クリア！`;
       else unlock.style.display = 'none';
@@ -1380,17 +1427,35 @@
     let extraQuestions = [], extraIndex = 0, extraCorrect = 0, extraSelected = new Set(), extraAnswered = false, extraRewarded = false;
     let extraBest = null;
     try { const record = localStorage.getItem(EXTRA_KEY); if (record !== null) extraBest = Math.max(0,Math.min(9,Number(record)||0)); } catch(e) {}
-    function openExtra(from) { extraReturn = from; show('extra-intro-screen'); }
+    function openExtra(from) {
+      if (!isExtraOpen()) {
+        showMap();
+        say('9の段まで ぜんぶクリアすると、まほうの扉が ひらくよ！');
+        const gate = document.getElementById('extra-gate');
+        gate.classList.remove('nope'); gate.offsetHeight; gate.classList.add('nope');
+        return;
+      }
+      extraReturn = from; show('extra-intro-screen');
+      document.querySelector('#extra-intro-screen .start-btn').textContent=readRound('extra')?'つづきから':'チャレンジ！';
+    }
     function leaveExtra() { if(extraReturn==='start-screen') goStart(); else showMap(); }
     function startExtra() {
-      const targets = shuffleExtra(EXTRA_TARGETS);
-      extraQuestions = extraBest === null ? [makeExtraQuestion(8,true),...targets.filter(n=>n!==8).map(n=>makeExtraQuestion(n))] : targets.map(n=>makeExtraQuestion(n));
-      extraIndex = 0; extraCorrect = 0; extraRewarded = false;
-      show('extra-quiz-screen'); showExtraQuestion();
+      if (!isExtraOpen()) { openExtra('map-screen'); return; }
+      const saved=readRound('extra');
+      extraRewarded=false;
+      if(saved){extraQuestions=saved.questions;extraIndex=saved.index;extraCorrect=saved.correct;}
+      else{
+        const targets = shuffleExtra(EXTRA_TARGETS);
+        extraQuestions = extraBest === null ? [makeExtraQuestion(8,true),...targets.filter(n=>n!==8).map(n=>makeExtraQuestion(n))] : targets.map(n=>makeExtraQuestion(n));
+        extraIndex=0;extraCorrect=0;
+      }
+      if(extraIndex>=extraQuestions.length){showExtraResult();return;}
+      show('extra-quiz-screen');showExtraQuestion(saved?.choices);
     }
-    function showExtraQuestion() {
+    function showExtraQuestion(savedSelections) {
       extraSelected = new Set(); extraAnswered = false;
       const q = extraQuestions[extraIndex];
+      if(Array.isArray(savedSelections))savedSelections.forEach(i=>{if(Number.isInteger(i)&&i>=0&&i<q.choices.length)extraSelected.add(i);});
       document.getElementById('extra-progress-text').textContent = `${extraIndex+1} / ${extraQuestions.length}`;
       document.getElementById('extra-progress-fill').style.width = `${(extraIndex+1)/extraQuestions.length*100}%`;
       document.getElementById('extra-target').textContent = q.target;
@@ -1399,13 +1464,14 @@
       q.choices.forEach((f,i)=>{
         const b = document.createElement('button');
         b.className = 'extra-choice'; b.dataset.index = String(i);
-        b.setAttribute('aria-pressed','false');
+        b.setAttribute('aria-pressed',String(extraSelected.has(i)));b.classList.toggle('chosen',extraSelected.has(i));
         const tick = document.createElement('span'); tick.className='extra-check'; tick.setAttribute('aria-hidden','true');
-        b.append(tick, document.createTextNode(pairText(f)));
+        tick.textContent=extraSelected.has(i)?'✓':'';b.append(tick, document.createTextNode(pairText(f)));
         b.onclick = ()=> toggleExtra(i,b,tick); box.appendChild(b);
       });
       const feedback = document.getElementById('extra-feedback'); feedback.style.display='none'; feedback.className=''; feedback.textContent='';
-      const action = document.getElementById('extra-submit'); action.disabled=true; action.textContent='こたえあわせ';
+      const action = document.getElementById('extra-submit'); action.disabled=extraSelected.size===0; action.textContent='こたえあわせ';
+      saveRound('extra',extraQuestions,extraIndex,extraCorrect,[...extraSelected]);
     }
     function toggleExtra(i,b,tick) {
       if(extraAnswered) return;
@@ -1413,6 +1479,7 @@
       const on=extraSelected.has(i);
       b.classList.toggle('chosen',on); b.setAttribute('aria-pressed',String(on)); tick.textContent=on?'✓':'';
       document.getElementById('extra-submit').disabled=extraSelected.size===0;
+      saveRound('extra',extraQuestions,extraIndex,extraCorrect,[...extraSelected]);
     }
     function submitExtra() {
       if(extraAnswered) {
@@ -1440,8 +1507,10 @@
       const formulas=document.createElement('div'); formulas.textContent=right.map(i=>pairText(q.choices[i])+' = '+q.target).join(' ／ ');
       feedback.replaceChildren(title,formulas);
       const action=document.getElementById('extra-submit'); action.disabled=false; action.textContent=extraIndex===extraQuestions.length-1?'けっかを みる':'つぎへ';
+      saveRound('extra',extraQuestions,extraIndex+1,extraCorrect);
     }
     function showExtraResult() {
+      dropRound('extra');
       show('extra-result-screen');
       document.getElementById('extra-result-title').textContent=extraCorrect===9?'パーフェクト！':'チャレンジ クリア！';
       document.getElementById('extra-result-score').textContent=`9問中 ${extraCorrect}問 ぜんぶせいかい`;
@@ -1502,7 +1571,9 @@
       document.getElementById('rescue-pending-count').textContent=n+'こ';
       document.getElementById('rescue-saved-count').textContent=rescue.rescued+'こ';
       document.getElementById('rescue-intro-message').textContent=n?'まちがえた九九に もういちど チャレンジ！ せいかいすると とじこめられた 星のなかまを たすけられるよ。':'いま たすけたい なかまは いないよ！ ぼうけんで まちがえた九九が ここに あつまるよ。';
-      document.getElementById('rescue-start').disabled=n===0;
+      const saved=readRound('rescue');
+      document.getElementById('rescue-start').disabled=n===0&&!saved;
+      document.getElementById('rescue-start').textContent=saved?'つづきから':'レスキューに いこう！';
       rescueArt(document.getElementById('rescue-intro-art'),n===0);
     }
     function leaveRescue(){
@@ -1511,13 +1582,17 @@
       else show(rescueReturn);
     }
     function startRescue(){
-      const pending=shuffleExtra(Object.values(rescue.pending));
-      if(!pending.length){openRescue(rescueReturn);return;}
-      rescueQuestions=pending.slice(0,5);
-      rescueIndex=0;rescueCorrect=0;rescueRewarded=false;
-      show('rescue-quiz-screen');showRescueQuestion();
+      const saved=readRound('rescue');rescueRewarded=false;
+      if(saved){rescueQuestions=saved.questions;rescueIndex=saved.index;rescueCorrect=saved.correct;}
+      else{
+        const pending=shuffleExtra(Object.values(rescue.pending));
+        if(!pending.length){openRescue(rescueReturn);return;}
+        rescueQuestions=pending.slice(0,5);rescueIndex=0;rescueCorrect=0;
+      }
+      if(rescueIndex>=rescueQuestions.length){showRescueResult();return;}
+      show('rescue-quiz-screen');showRescueQuestion(saved?.choices);
     }
-    function showRescueQuestion(){
+    function showRescueQuestion(savedChoices){
       const q=rescueQuestions[rescueIndex], answer=q.a*q.b;
       rescueAnswered=false;
       document.getElementById('rescue-progress-text').textContent=`${rescueIndex+1} / ${rescueQuestions.length}`;
@@ -1527,7 +1602,9 @@
       const feedback=document.getElementById('rescue-feedback');feedback.style.display='none';feedback.className='';feedback.textContent='';
       document.getElementById('rescue-next').style.display='none';
       const distractors=Array.from(new Set([q.a*(q.b-1),q.a*(q.b+1),(q.a-1)*q.b,(q.a+1)*q.b,answer-1,answer+1,answer+2])).filter(x=>x>0&&x<=81&&x!==answer);
-      const choices=shuffleExtra([answer,...shuffleExtra(distractors).slice(0,2)]);
+      let choices=shuffleExtra([answer,...shuffleExtra(distractors).slice(0,2)]);
+      if(Array.isArray(savedChoices)&&savedChoices.length===3&&new Set(savedChoices).size===3&&savedChoices.includes(answer)&&savedChoices.every(n=>Number.isInteger(n)&&n>0&&n<=81))choices=savedChoices;
+      saveRound('rescue',rescueQuestions,rescueIndex,rescueCorrect,choices);
       const box=document.getElementById('rescue-choices');box.innerHTML='';
       choices.forEach(n=>{
         const btn=document.createElement('button');btn.className='choice-btn';btn.textContent=n;btn.onclick=()=>answerRescue(n,btn);box.appendChild(btn);
@@ -1545,6 +1622,7 @@
       if(correct){rescueCorrect++;releaseRescue(q);document.getElementById('rescue-quiz-art').classList.add('released');}
       else rememberRescue(q.a,q.b);
       const next=document.getElementById('rescue-next');next.textContent=rescueIndex+1===rescueQuestions.length?'けっかを みる':'つぎへ';next.style.display='block';
+      saveRound('rescue',rescueQuestions,rescueIndex+1,rescueCorrect);
     }
     function nextRescue(){
       if(!rescueAnswered)return;
@@ -1552,6 +1630,7 @@
       if(rescueIndex>=rescueQuestions.length)showRescueResult();else showRescueQuestion();
     }
     function showRescueResult(){
+      dropRound('rescue');
       show('rescue-result-screen');
       rescueArt(document.getElementById('rescue-result-art'),rescueCorrect>0);
       document.getElementById('rescue-result-title').textContent=rescueCorrect>0?'レスキュー せいこう！':'チャレンジ がんばったね！';
