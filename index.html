@@ -557,6 +557,26 @@
     #pet-art { display: block; width: min(100%, 250px); height: 205px; margin: 3px auto 0; cursor: pointer; border-radius: 28px; background: transparent; }
     #pet-art svg { width: 100%; height: 100%; animation: floaty 3s ease-in-out infinite; }
     #pet-art.petted svg { animation: pop .4s ease; }
+    .pet-sprite { display: block; aspect-ratio: 1; width: 100%; background: url("magic-pets.png") no-repeat; background-size: 300% 300%; background-position: var(--pet-x,0%) var(--pet-y,0%); }
+    #pet-art { height: 234px; width: min(100%,234px); position: relative; display: grid; place-items: center; margin: 9px auto; }
+    #pet-art .pet-sprite { width: var(--pet-size,100%); filter: drop-shadow(0 9px 7px #7950ad26); animation: floaty 3s ease-in-out infinite; }
+    #pet-art.petted .pet-sprite { animation: pop .4s ease; }
+    #pet-art::after { content: ""; position:absolute; bottom:0; width:58%; height:12px; background:#7950ad22; border-radius:50%; z-index:-1; }
+    #pet-choice-screen { display:none; flex:1; flex-direction:column; align-items:stretch; gap:16px; padding-bottom:20px; animation:fadeInUp .35s ease; }
+    .pet-choice-panel { background: linear-gradient(145deg,#fff8fe,#eee4ff); border:3px solid #fff; box-shadow:0 8px 24px #a78bfa33; border-radius:28px; padding:16px 10px; text-align:center; }
+    .pet-choice-panel h3 { color:#7e22ce; font-size:19px; margin:4px 0 8px; }
+    .pet-choice-panel p { color:#655283; font-size:13px; line-height:1.6; }
+    .pet-choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-top:16px; }
+    .pet-choice { display:grid; align-content:center; justify-items:center; gap:6px; border:2px solid #e9d5ff; border-radius:17px; padding:5px 3px 10px; background:#fff9; color:#6d28d9; font-weight:800; font-size:13px; min-width:0; }
+    .pet-choice[aria-pressed="true"] { border-color:#a855f7; background:#f3e8ff; box-shadow:0 0 0 2px #d8b4fe66; }
+    .pet-choice .pet-sprite { width:100%; }
+    .pet-choice-name { margin: 16px 4px 12px; text-align:left; display:flex; flex-direction:column; gap:6px; color:#6d28d9; font-size:14px; font-weight:800; }
+    #pet-choice-name { width:100%; box-sizing:border-box; border:2px solid #d8b4fe; border-radius:15px; padding:11px 12px; color:#5b21b6; font-size:16px; font-family:inherit; }
+    #pet-choice-confirm { font-size:17px; margin:4px auto 8px; width:100%; padding:13px 10px; }
+    #pet-choice-confirm:disabled { opacity:.45; cursor:not-allowed; box-shadow:none; }
+    .outfit-art { width:63px; height:58px; }
+    .outfit-icon.pet-sprite { width:100%; height:100%; }
+    .pet-outfits button:disabled .outfit-icon { filter:grayscale(1); opacity:.40; }
     #pet-speech { font-size: 15px; color: #6d28d9; min-height: 25px; line-height: 1.5; }
     .pet-progress-card, .pet-closet { background: #fff; border: 2px solid #ead8fa; border-radius: 22px; padding: 16px; box-shadow: 0 4px 12px #a78bfa22; }
     .pet-progress-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 800; color: #6d28d9; }
@@ -567,7 +587,7 @@
     .pet-closet h3 { font-size: 16px; color: #6d28d9; margin-bottom: 9px; }
     .pet-outfits { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
     .pet-outfits button { position: relative; border: 2px solid #e9d5ff; border-radius: 15px; padding: 8px 4px; color: #6d28d9; background: #faf5ff; font-size: 12px; font-weight: 800; min-height: 94px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; line-height: 1.3; }
-    .outfit-art { position: relative; display: grid; place-items: center; width: 50px; height: 36px; }
+    .outfit-art { position: relative; display: grid; place-items: center; width: 63px; height: 58px; }
     .outfit-icon { font-size: 27px; line-height: 1; }
     .outfit-lock { display: none; position: absolute; right: 0; bottom: -2px; width: 24px; height: 24px; background: #555260; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 2px 4px #28233433; color: #fff; font-size: 12px; line-height: 20px; }
     .outfit-name { font-size: 12px; font-weight: 800; }
@@ -703,7 +723,7 @@
         <div class="title">るなの九九マジック</div>
         <div class="subtitle">かけ算の ぼうけんに でかけよう！</div>
       </div>
-      <button class="start-btn" onclick="showMap()">はじめる</button>
+      <button class="start-btn" onclick="beginAdventure()">はじめる</button>
       <button class="pet-link" onclick="showPet('start-screen')">🐾 ペットを みる</button>
 
     </div>
@@ -801,6 +821,25 @@
         <button class="keep" onclick="this.closest('dialog').close()">やめる</button>
         <button class="erase" onclick="resetStars()">けして さいしょから</button>
       </dialog>
+    </div>
+
+    <!-- はじめてのペットえらび -->
+    <div id="pet-choice-screen">
+      <div class="pet-top"><button class="back-btn" onclick="cancelPetChoice()">← もどる</button><h2>まほうのペット</h2><span aria-hidden="true">✨</span></div>
+      <div class="pet-choice-panel">
+        <h3>すきな ペットを えらぼう！</h3>
+        <p>きみと いっしょに ぼうけんする<br>まほうの なかまだよ。</p>
+        <form onsubmit="confirmPetChoice(event)">
+          <div class="pet-choices" role="group" aria-label="ペットのしゅるい">
+            <button class="pet-choice" type="button" data-species="cat" aria-pressed="false" onclick="pickSpecies('cat')"><span class="pet-sprite" style="--pet-y:0%" aria-hidden="true"></span><span>ねこ</span></button>
+            <button class="pet-choice" type="button" data-species="rabbit" aria-pressed="false" onclick="pickSpecies('rabbit')"><span class="pet-sprite" style="--pet-y:50%" aria-hidden="true"></span><span>うさぎ</span></button>
+            <button class="pet-choice" type="button" data-species="bird" aria-pressed="false" onclick="pickSpecies('bird')"><span class="pet-sprite" style="--pet-y:100%" aria-hidden="true"></span><span>ことり</span></button>
+          </div>
+          <label class="pet-choice-name">ペットの なまえ<input id="pet-choice-name" maxlength="12" placeholder="すきな なまえ" required oninput="refreshPetChoice()"></label>
+          <button class="start-btn" id="pet-choice-confirm" type="submit" disabled>この なかまと ぼうけんする！</button>
+        </form>
+        <p>なまえは あとから かえられるよ。</p>
+      </div>
     </div>
 
     <!-- まほうのペット画面 -->
@@ -1017,12 +1056,18 @@
     // 最初のアップデートでは、いままでのほしも宝石にしてあげる。
     const PET_KEY = 'runa-kuku-pet-v1';
     const PET_STAGES = [
-      { min: 0, title: 'まほうのたまご', speech: 'どんな なかまが うまれるかな？' },
+      { min: 0, title: 'あかちゃん ルル', speech: 'はじめまして！ いっしょに おおきくなろうね♡' },
       { min: 3, title: 'ちび ルル', speech: 'こんにちは！ ルルだよ♡' },
       { min: 9, title: 'おほしさま ルル', speech: 'いっしょに もっと ぼうけんしよう！' },
       { min: 18, title: 'まほうの ルル', speech: 'すてきな まほうのペットに なったよ！' }
     ];
     const OUTFITS = { none: 0, bow: 9, crown: 18 };
+    const PET_SPECIES = {
+      cat: { row:0, label:'ねこ', outfits:['そのまま','つきの くびかざり','ほしの ティアラ'] },
+      rabbit: { row:1, label:'うさぎ', outfits:['そのまま','ほうせき リボン','ハートの おうかん'] },
+      bird: { row:2, label:'ことり', outfits:['そのまま','クローバー スカーフ','もりの おうかん'] }
+    };
+    const validSpecies = s => typeof s === 'string' && Object.hasOwn(PET_SPECIES,s);
     function normalizePetName(value) {
       if (typeof value !== 'string') return '';
       return Array.from(value.trim().replace(/[\u0000-\u001f\u007f]/g,'')).slice(0,12).join('');
@@ -1032,10 +1077,10 @@
       try {
         const v = JSON.parse(localStorage.getItem(PET_KEY));
         if (v && Number.isSafeInteger(v.gems) && v.gems >= 0) {
-          return { gems: v.gems, outfit: Object.hasOwn(OUTFITS, v.outfit) && v.gems >= OUTFITS[v.outfit] ? v.outfit : 'none', name: normalizePetName(v.name) || 'ルル' };
+          return { gems: v.gems, outfit: Object.hasOwn(OUTFITS, v.outfit) && v.gems >= OUTFITS[v.outfit] ? v.outfit : 'none', name: normalizePetName(v.name) || 'ルル', species: validSpecies(v.species) ? v.species : null };
         }
       } catch (e) { /* 壊れた記録でも遊べる */ }
-      return { gems: seed, outfit: 'none', name: 'ルル' };
+      return { gems: seed, outfit: 'none', name: 'ルル', species: null };
     }
     let pet = loadPet();
     function savePet() { try { localStorage.setItem(PET_KEY, JSON.stringify(pet)); } catch (e) {} }
@@ -1045,24 +1090,40 @@
     let roundRewarded = false;
     const petPatMessages = ['だいすき♡', 'なでてくれて ありがとう！', 'また いっしょに あそぼうね！'];
     let petPatIndex = 0;
-    // ベクターのキャラクターを段階と衣装で描き分ける。
-    function petSvg(level, outfit) {
-      const sparkle = (x, y, c) => `<path d="M${x} ${y-12}q2 10 12 12q-10 2-12 12q-2-10-12-12q10-2 12-12z" fill="${c}"/>`;
-      const ground = '<ellipse cx="120" cy="193" rx="65" ry="10" fill="#8b5cc6" opacity=".15"/>';
-      if (!level) return `<svg viewBox="0 0 240 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${ground}<defs><linearGradient id="eggG" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f2b9f4"/></linearGradient></defs><path d="M120 34C155 34 185 110 185 150c0 33-29 47-65 47s-65-14-65-47c0-40 30-116 65-116z" fill="url(#eggG)" stroke="#be7cda" stroke-width="4"/><path d="m56 144 17-10 12 18 19-11 16 17 16-17 19 11 12-18 17 10" fill="none" stroke="#df9de9" stroke-width="4" stroke-linejoin="round"/><path d="M120 74 132 99 159 103 139 122 144 150 120 136 96 150 101 122 81 103 108 99Z" fill="#fbd879" stroke="#dba23a" stroke-width="3" stroke-linejoin="round"/><ellipse cx="94" cy="74" rx="10" ry="22" fill="#fff" opacity=".8" transform="rotate(26 94 74)"/>${sparkle(44,62,'#f5c451')}${sparkle(193,82,'#b99af3')}</svg>`;
-      const big = level >= 2, wings = level >= 3;
-      const ears = big ? '<ellipse cx="88" cy="55" rx="23" ry="47" fill="#f8d5f5" stroke="#a76dcc" stroke-width="4" transform="rotate(-16 88 55)"/><ellipse cx="152" cy="55" rx="23" ry="47" fill="#f8d5f5" stroke="#a76dcc" stroke-width="4" transform="rotate(16 152 55)"/><ellipse cx="87" cy="53" rx="10" ry="28" fill="#f3a7d7" transform="rotate(-16 87 53)"/><ellipse cx="153" cy="53" rx="10" ry="28" fill="#f3a7d7" transform="rotate(16 153 53)"/>' : '<ellipse cx="88" cy="65" rx="22" ry="30" fill="#f8d5f5" stroke="#a76dcc" stroke-width="4" transform="rotate(-20 88 65)"/><ellipse cx="152" cy="65" rx="22" ry="30" fill="#f8d5f5" stroke="#a76dcc" stroke-width="4" transform="rotate(20 152 65)"/>';
-      const wingArt = wings ? '<g fill="#e0d4ff" stroke="#a78bfa" stroke-width="3" stroke-linejoin="round"><path d="M78 143C23 149 10 102 28 92c19-6 30 13 44 22-5-19 8-29 21-13l12 26z"/><path d="M162 143c55 6 68-41 50-51-19-6-30 13-44 22 5-19-8-29-21-13l-12 26z"/></g>' : '';
-      const costume = outfit === 'bow' ? '<g stroke="#cf629b" stroke-width="3" stroke-linejoin="round" fill="#fb91c7"><path d="M120 162c-23-27-38-22-34-2s14 20 34 4c20 16 30 16 34-4s-11-25-34 2z"/><circle cx="120" cy="163" r="7" fill="#fbd879"/></g>' : outfit === 'crown' ? '<path d="m95 60-5-26 19 12 11-22 11 22 19-12-5 26z" fill="#fbd879" stroke="#be8727" stroke-width="3" stroke-linejoin="round"/><circle cx="120" cy="48" r="4" fill="#f2a6d5"/>' : '';
-      return `<svg viewBox="0 0 240 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${ground}<defs><linearGradient id="petFur" x2=".3" y2="1"><stop stop-color="#fff9ff"/><stop offset="1" stop-color="#edc9f0"/></linearGradient></defs>${wingArt}${ears}<ellipse cx="120" cy="141" rx="${big?64:57}" ry="50" fill="url(#petFur)" stroke="#a76dcc" stroke-width="4"/><ellipse cx="90" cy="183" rx="23" ry="11" fill="#f6d8f2" stroke="#a76dcc" stroke-width="3"/><ellipse cx="150" cy="183" rx="23" ry="11" fill="#f6d8f2" stroke="#a76dcc" stroke-width="3"/><ellipse cx="120" cy="113" rx="66" ry="48" fill="url(#petFur)" stroke="#a76dcc" stroke-width="4"/><g fill="#59377e"><ellipse cx="96" cy="116" rx="6" ry="9"/><ellipse cx="144" cy="116" rx="6" ry="9"/></g><g fill="white"><circle cx="94" cy="112" r="2"/><circle cx="142" cy="112" r="2"/></g><ellipse cx="83" cy="132" rx="10" ry="5" fill="#f4a4c9"/><ellipse cx="157" cy="132" rx="10" ry="5" fill="#f4a4c9"/><path d="M113 130q7 8 14 0" stroke="#865497" fill="none" stroke-width="3" stroke-linecap="round"/><path d="m120 78 4 10 11 1-8 7 2 11-9-6-9 6 2-11-8-7 11-1z" fill="#fbd879" stroke="#dda942" stroke-width="1.5"/>${costume}${sparkle(32,54,'#f5c451')}${sparkle(205,64,'#b99af3')}${big?sparkle(199,164,'#f5c451'):''}</svg>`;
+    // 9種類の立体イラスト：種別3つ × きせかえ3つ。
+    const outfitIndex = outfit => ['none','bow','crown'].indexOf(outfit);
+    function spriteStyle(species,outfit) {
+      return '--pet-x:'+Math.max(0,outfitIndex(outfit))*50+'%;--pet-y:'+PET_SPECIES[species].row*50+'%';
     }
+    let pendingSpecies = null, petChoiceFromAdventure = false;
+    function showPetChoice(from, startAdventure=false) {
+      petReturn=from; petChoiceFromAdventure=startAdventure; pendingSpecies=null;
+      document.getElementById('pet-choice-name').value=pet.name === 'ルル' ? '' : pet.name;
+      show('pet-choice-screen'); refreshPetChoice();
+    }
+    function pickSpecies(species) { if(validSpecies(species)) { pendingSpecies=species; refreshPetChoice(); } }
+    function refreshPetChoice() {
+      document.querySelectorAll('[data-species]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.species===pendingSpecies)));
+      document.getElementById('pet-choice-confirm').disabled=!(validSpecies(pendingSpecies)&&normalizePetName(document.getElementById('pet-choice-name').value));
+    }
+    function confirmPetChoice(event) {
+      event.preventDefault();
+      const name=normalizePetName(document.getElementById('pet-choice-name').value);
+      if(!name||!validSpecies(pendingSpecies)) return;
+      pet.species=pendingSpecies; pet.name=name; savePet();
+      if(petChoiceFromAdventure) showMap(); else { show('pet-screen');renderPet(); }
+    }
+    function cancelPetChoice() { leavePet(); }
+    function beginAdventure() { if(!validSpecies(pet.species)) showPetChoice('start-screen',true); else showMap(); }
     function renderPet() {
       const level = stageFor(pet.gems), next = PET_STAGES[level + 1];
-      const title = level ? PET_STAGES[level].title.replace('ルル', () => pet.name) : PET_STAGES[level].title;
+      const title = PET_STAGES[level].title.replace('ルル', () => pet.name);
       document.getElementById('pet-stage-label').textContent = title;
       document.getElementById('pet-name-label').textContent = 'なまえ：' + pet.name;
       document.getElementById('pet-name-form').hidden = true;
-      document.getElementById('pet-art').innerHTML = petSvg(level, pet.outfit);
+      const art=document.getElementById('pet-art');
+      art.innerHTML='<span class="pet-sprite" aria-hidden="true" style="'+spriteStyle(pet.species,pet.outfit)+'"></span>';
+      art.style.setProperty('--pet-size', ['76%','86%','94%','100%'][level]);
       document.getElementById('pet-speech').textContent = PET_STAGES[level].speech.replace('ルル', () => pet.name);
       document.getElementById('pet-gems').textContent = `💎 ${pet.gems}こ`;
       const from = PET_STAGES[level].min;
@@ -1071,8 +1132,11 @@
       document.getElementById('pet-progress').style.width = `${value / max * 100}%`;
       const track = document.getElementById('pet-progress-track');
       track.setAttribute('aria-valuemax', String(max)); track.setAttribute('aria-valuenow', String(value));
-      document.getElementById('pet-next').textContent = next ? `あと ${next.min - pet.gems}こで ${level === 0 ? 'たまごが かえるよ！' : pet.name + 'が せいちょうするよ！'}` : 'さいごの すがたに なったよ！ 宝石は まだまだ あつめられるよ。';
+      document.getElementById('pet-next').textContent = next ? `あと ${next.min - pet.gems}こで ${pet.name + 'が せいちょうするよ！'}` : 'さいごの すがたに なったよ！ 宝石は まだまだ あつめられるよ。';
       document.querySelectorAll('[data-outfit]').forEach(b => {
+        const index=outfitIndex(b.dataset.outfit), icon=b.querySelector('.outfit-icon');
+        b.querySelector('.outfit-name').textContent=PET_SPECIES[pet.species].outfits[index];
+        icon.className='outfit-icon pet-sprite'; icon.textContent=''; icon.setAttribute('style',spriteStyle(pet.species,b.dataset.outfit));
         const remaining = Math.max(0, OUTFITS[b.dataset.outfit] - pet.gems);
         const chosen = pet.outfit === b.dataset.outfit;
         b.disabled = remaining > 0;
@@ -1102,15 +1166,15 @@
     function petPat() {
       const art = document.getElementById('pet-art');
       art.classList.remove('petted'); void art.offsetWidth; art.classList.add('petted');
-      document.getElementById('pet-speech').textContent = stageFor(pet.gems) === 0 ? 'たまごが ピカッと ひかったよ！' : petPatMessages[petPatIndex++ % petPatMessages.length];
+      document.getElementById('pet-speech').textContent = petPatMessages[petPatIndex++ % petPatMessages.length];
     }
-    function showPet(from) { petReturn = from; show('pet-screen'); renderPet(); }
+    function showPet(from) { if(!validSpecies(pet.species)) {showPetChoice(from);return;} petReturn = from; show('pet-screen'); renderPet(); }
     function leavePet() { if (petReturn === 'map-screen') showMap(); else show(petReturn); }
     function creditPet(gems) {
       const old = stageFor(pet.gems);
       pet.gems += gems; savePet();
       const level = stageFor(pet.gems);
-      return level > old ? (old === 0 ? 'たまごが かえったよ！' : pet.name + 'が せいちょうしたよ！') : `ぜんぶで ${pet.gems}こ。ペットに あいにいこう！`;
+      return level > old ? (pet.name + 'が せいちょうしたよ！') : `ぜんぶで ${pet.gems}こ。ペットに あいにいこう！`;
     }
     function awardPet(gems) {
       if (roundRewarded) return;
@@ -1126,7 +1190,7 @@
 
     function show(id) {
       clearTimeout(timer);
-      for (const s of ['start-screen', 'map-screen', 'quiz-screen', 'result-screen', 'pet-screen', 'extra-intro-screen', 'extra-quiz-screen', 'extra-result-screen', 'rescue-intro-screen', 'rescue-quiz-screen', 'rescue-result-screen']) {
+      for (const s of ['start-screen', 'map-screen', 'quiz-screen', 'result-screen', 'pet-screen', 'pet-choice-screen', 'extra-intro-screen', 'extra-quiz-screen', 'extra-result-screen', 'rescue-intro-screen', 'rescue-quiz-screen', 'rescue-result-screen']) {
         document.getElementById(s).style.display = s !== id ? 'none' : id === 'map-screen' ? 'block' : 'flex';
       }
       document.getElementById('app').classList.toggle('wide', id === 'map-screen');
